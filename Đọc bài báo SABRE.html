@@ -1,0 +1,1216 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Đọc bài báo SABRE</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Bố cục: mỗi mục bài báo là một hàng; trái là "trang giấy" (serif, tiếng Anh như bản gốc), phải là giải thích tiếng Việt. */
+:root {
+  --bg: #f3f4f1; --fg: #1a1f24; --muted: #5d6670; --line: #d8dcd6;
+  --paper: #fffefa; --paper-fg: #23221f; --paper-line: #e4e0d4;
+  --accent: #1b5e7a; --accent-soft: rgba(27,94,122,.09); --quote: #7a4b16; --quote-bg: rgba(122,75,22,.07);
+  --good: #1f7a45; --good-bg: rgba(31,122,69,.11); --warn: #8a5a00; --warn-bg: rgba(178,120,0,.12);
+  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --sans: "Be Vietnam Pro", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #111417; --fg: #e4e7ea; --muted: #9aa3ad; --line: #2a3138;
+  --paper: #1a1d1f; --paper-fg: #e8e4da; --paper-line: #33332c;
+  --accent: #6cc0dd; --accent-soft: rgba(108,192,221,.11); --quote: #e0b27a; --quote-bg: rgba(224,178,122,.09);
+  --good: #72d39c; --good-bg: rgba(114,211,156,.12); --warn: #f0c060; --warn-bg: rgba(240,192,96,.12);
+  color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #111417; --fg: #e4e7ea; --muted: #9aa3ad; --line: #2a3138;
+  --paper: #1a1d1f; --paper-fg: #e8e4da; --paper-line: #33332c;
+  --accent: #6cc0dd; --accent-soft: rgba(108,192,221,.11); --quote: #e0b27a; --quote-bg: rgba(224,178,122,.09);
+  --good: #72d39c; --good-bg: rgba(114,211,156,.12); --warn: #f0c060; --warn-bg: rgba(240,192,96,.12);
+  color-scheme: dark; }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--sans); font-size: 15px; line-height: 1.65;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0 64px; }
+.wrap { max-width: 1240px; margin: 0 auto; display: grid; gap: 48px; }
+header { padding-block: 44px 0; display: grid; gap: 14px; max-width: 820px; }
+.eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+h1 { font-size: clamp(28px, 4vw, 40px); line-height: 1.15; margin: 0; font-weight: 700; text-wrap: balance; }
+h2 { font-size: 22px; margin: 0 0 16px; font-weight: 700; text-wrap: balance; }
+p { margin: 0 0 12px; }
+ul, ol { margin: 0 0 12px; padding-left: 20px; display: grid; gap: 6px; }
+a { color: var(--accent); text-underline-offset: 2px; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
+code { font-family: var(--mono); font-size: .86em; background: var(--accent-soft); padding: 1px 5px; border-radius: 4px; }
+.cite { font-family: var(--serif); font-size: 17px; color: var(--muted); }
+.cite b { color: var(--fg); font-weight: 600; }
+.lede { color: var(--muted); max-width: 72ch; }
+.legend { display: flex; flex-wrap: wrap; gap: 10px 18px; font-size: 13px; color: var(--muted); }
+.legend span { display: inline-flex; gap: 6px; align-items: center; }
+.sw { width: 14px; height: 14px; border-radius: 3px; display: inline-block; border: 1px solid var(--paper-line); }
+.sw.paper { background: var(--paper); }
+.sw.q { background: var(--quote-bg); border-color: var(--quote); }
+
+.row { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 28px; align-items: start;
+  padding-top: 26px; border-top: 1px solid var(--line); scroll-margin-top: 16px; }
+.paper { min-width: 0; background: var(--paper); color: var(--paper-fg); border: 1px solid var(--paper-line);
+  border-radius: 4px; padding: 22px 24px; font-family: var(--serif); font-size: 16px; line-height: 1.6;
+  box-shadow: 0 1px 0 var(--paper-line); }
+.paper .sec { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+.paper h3 { font-family: var(--serif); font-size: 21px; font-weight: 600; margin: 0 0 12px; line-height: 1.25; text-wrap: balance; }
+.paper p { margin: 0 0 10px; }
+.paper ul { font-size: 15.5px; }
+blockquote { margin: 0 0 12px; padding: 8px 12px; border-left: 3px solid var(--quote); background: var(--quote-bg);
+  font-style: italic; color: var(--paper-fg); border-radius: 0 4px 4px 0; }
+blockquote cite { display: block; font-style: normal; font-family: var(--mono); font-size: 11px; color: var(--muted); margin-top: 4px; }
+.eq { font-family: var(--serif); font-size: 17px; background: transparent; border-top: 1px solid var(--paper-line);
+  border-bottom: 1px solid var(--paper-line); padding: 12px 4px; margin: 4px 0 12px; overflow-x: auto; white-space: nowrap; }
+.eq .no { float: right; color: var(--muted); font-size: 14px; margin-left: 16px; }
+.eq i { font-style: italic; }
+.algo { font-family: var(--mono); font-size: 12.5px; line-height: 1.6; background: transparent; border-top: 2px solid var(--paper-fg);
+  border-bottom: 1px solid var(--paper-fg); padding: 8px 2px; margin: 0 0 12px; overflow-x: auto; white-space: pre; color: var(--paper-fg); }
+.algo .h { font-weight: 600; }
+.algo .c { color: var(--muted); }
+.small { font-size: 13px; color: var(--muted); font-family: var(--sans); }
+
+.explain { min-width: 0; }
+.purpose { background: var(--good-bg); border-left: 3px solid var(--good); padding: 8px 12px; border-radius: 0 6px 6px 0; margin: 0 0 14px; }
+.purpose b, .lbl { display: block; font-size: 11.5px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 2px; }
+.purpose b { color: var(--good); }
+.lbl { color: var(--muted); margin-bottom: 6px; }
+.row.minor .purpose { color: var(--fg); }
+/* trang bài báo kiểu HTML của arXiv */
+.paper { border-radius: 2px; box-shadow: none; }
+.paper .sec { font-family: var(--serif); font-size: 13px; letter-spacing: 0; text-transform: none; font-style: italic; }
+.titleblock { background: var(--paper); color: var(--paper-fg); border: 1px solid var(--paper-line); border-radius: 2px; padding: 28px 28px 22px; font-family: var(--serif); text-align: center; display: grid; gap: 10px; }
+.titleblock .t { font-size: clamp(22px, 3vw, 30px); font-weight: 600; line-height: 1.25; text-wrap: balance; }
+.titleblock .a { font-size: 17px; }
+.titleblock .abs { text-align: left; max-width: 640px; margin: 8px auto 0; font-size: 15.5px; }
+.titleblock .abs b { display: block; text-align: center; margin-bottom: 4px; }
+.explain h3 { font-size: 17px; margin: 0 0 10px; font-weight: 600; display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+.tag { font-family: var(--mono); font-size: 11px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase;
+  color: var(--muted); border: 1px solid var(--line); border-radius: 4px; padding: 1px 6px; }
+.row.minor .explain h3 { color: var(--muted); font-size: 16px; }
+.row.minor .explain p { color: var(--muted); }
+.row.minor .paper { font-size: 15px; padding: 16px 20px; }
+.note { border-left: 3px solid var(--accent); background: var(--accent-soft); padding: 8px 12px; border-radius: 0 6px 6px 0; }
+.crit { border-left: 3px solid var(--warn); background: var(--warn-bg); padding: 8px 12px; border-radius: 0 6px 6px 0; }
+.crit b:first-child { color: var(--warn); }
+
+.tablewrap { overflow-x: auto; margin-bottom: 12px; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+.paper table { font-family: var(--serif); font-size: 14.5px; }
+th, td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.paper th, .paper td { border-bottom-color: var(--paper-line); }
+th { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); font-weight: 600; font-family: var(--sans); }
+td.n { font-family: var(--mono); font-size: 13px; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+th.n { text-align: right; }
+.pill { font-size: 12px; padding: 1px 8px; border-radius: 999px; white-space: nowrap; background: var(--accent-soft); color: var(--muted); }
+.pill.good { background: var(--good-bg); color: var(--good); }
+.pill.warn { background: var(--warn-bg); color: var(--warn); }
+.refs { display: grid; gap: 10px; max-width: 900px; }
+@media (max-width: 900px) { .row { grid-template-columns: minmax(0, 1fr); gap: 14px; } .paper { padding: 18px 16px; } }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+.paper.vi { font-family: var(--sans); font-size: 15.5px; line-height: 1.7; }
+.paper.vi h4 { font-size: 16px; font-weight: 700; margin: 18px 0 6px; color: var(--accent); }
+.paper.vi h4:first-of-type { margin-top: 6px; }
+.paper.vi ul ul, .paper.vi li > ol { margin-top: 6px; }
+.hist { margin-top: 16px; border: 1px solid var(--line); border-radius: 6px; padding: 10px 14px; background: var(--bg); font-family: var(--sans); font-size: 14px; }
+.histh { font-size: 11.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+.hist ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.hist li { display: grid; grid-template-columns: auto minmax(0,1fr); gap: 10px; align-items: start; }
+.hist .now { color: var(--muted); }
+.st { font-size: 11.5px; font-weight: 600; padding: 1px 8px; border-radius: 999px; white-space: nowrap; margin-top: 2px; }
+.st.old { background: var(--warn-bg); color: var(--warn); }
+.st.part { background: var(--accent-soft); color: var(--accent); }
+.st.ok { background: var(--good-bg); color: var(--good); }
+.yr { display: inline-block; font-family: var(--mono); font-size: 12px; font-weight: 600; line-height: 1.4; padding: 0 6px; margin: 0 1px;
+  border-radius: 4px; background: var(--quote-bg); color: var(--quote); border: 1px solid var(--quote); white-space: nowrap; vertical-align: 1px; }
+.upd { margin-top: 12px; border: 1px solid var(--accent); border-radius: 6px; padding: 10px 14px; background: var(--accent-soft); font-family: var(--sans); font-size: 14px; }
+.upd ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.upd li { display: grid; grid-template-columns: auto minmax(0,1fr); gap: 10px; align-items: start; }
+.upd .now { color: var(--fg); }
+.st.rev { background: var(--warn-bg); color: var(--warn); }
+.st.new { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent); }
+
+.history { display: grid; gap: 16px; }
+.history h2 { margin: 0; }
+.treewrap { overflow-x: auto; background: var(--paper); border: 1px solid var(--paper-line); border-radius: 6px; padding: 8px 4px; }
+.treewrap svg { display: block; font-family: var(--sans); }
+.treewrap .grid { stroke: var(--paper-line); stroke-width: 1; }
+.treewrap .lane { stroke: var(--line); stroke-width: 1; stroke-dasharray: 2 4; }
+.treewrap .yr-t { font-family: var(--mono); font-size: 11px; fill: var(--muted); }
+.treewrap .lane-t { font-size: 12px; font-weight: 600; fill: var(--muted); }
+.treewrap .edge { fill: none; stroke: var(--accent); stroke-width: 1.4; opacity: .55; }
+.treewrap .node { fill: var(--paper); stroke: var(--accent); stroke-width: 2.2; }
+.treewrap .node.sabre { fill: var(--accent); }
+.treewrap .node-t { font-size: 11.5px; font-weight: 600; fill: var(--fg); paint-order: stroke; stroke: var(--paper); stroke-width: 3px; }
+.treewrap a:hover .node { stroke-width: 3.5; }
+.treewrap a:focus-visible { outline: 2px solid var(--accent); }
+.hgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 12px; }
+.hcard { background: var(--paper); border: 1px solid var(--paper-line); border-radius: 6px; padding: 12px 14px; display: grid; gap: 6px; align-content: start; scroll-margin-top: 16px; font-size: 14px; }
+.hcard.here { border-color: var(--accent); box-shadow: inset 3px 0 0 var(--accent); }
+.hcard:target { outline: 2px solid var(--accent); }
+.hcard h3 { font-size: 16px; margin: 0; }
+.hcard p { margin: 0; }
+.hmeta { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.htitle { font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+.hmiss { color: var(--muted); }
+.hrel { display: grid; gap: 2px; font-size: 12.5px; color: var(--muted); }
+.lane-chip { font-size: 11.5px; padding: 1px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+.lane-chip.exact, .lane-chip.found { background: var(--quote-bg); color: var(--quote); }
+.lane-chip.noise, .lane-chip.gate { background: var(--good-bg); color: var(--good); }
+.lane-chip.ml, .lane-chip.eval { background: var(--warn-bg); color: var(--warn); }
+</style>
+
+<div class="wrap">
+<header>
+  <div class="eyebrow">Đọc bài báo · ASPLOS 2019 · arXiv:1809.02573</div>
+  <h1>Đọc bài báo SABRE</h1>
+  <p class="cite"><b>Gushu Li, Yufei Ding, Yuan Xie.</b> <i>Tackling the Qubit Mapping Problem for NISQ-Era Quantum Devices.</i> ASPLOS 2019. <a href="https://arxiv.org/abs/1809.02573">arXiv:1809.02573</a></p>
+  <p class="lede"><b>Thời điểm:</b> bài báo lên arXiv tháng 9/2018, đăng ở ASPLOS tháng 4/2019. Mọi câu nói về chip, số liệu phần cứng hay thuật toán “tốt nhất” là đúng <b>tại thời điểm đó</b>. Ngay trong bài, mỗi sự kiện được nhắc tới có kèm <span class="yr">năm</span> nó xảy ra. Cuối mỗi mục có hộp <b>Mốc thời gian</b>: năm của câu trong bài và tình trạng hiện nay (2026), gắn nhãn <i>Lỗi thời</i>, <i>Đã thay đổi</i> hoặc <i>Vẫn đúng</i>.</p>
+  <p class="lede">Bên trái là nội dung bài báo, trình bày bằng <b>tiếng Việt</b>, đủ <b>mọi mục và mục con</b> theo đúng thứ tự, từ Abstract tới Conclusion. Thuật ngữ quan trọng giữ tiếng Anh trong ngoặc, ví dụ <b>lớp phía trước (front layer)</b>; công thức, thuật toán và số liệu giữ nguyên. Bên phải là giải thích, kèm chỗ tương ứng trong code Qiskit và trong benchmark của bạn. Mục có nhãn <span class="tag">phụ</span> chỉ được giải thích ngắn.</p>
+  <p class="lede">Muốn đọc nguyên văn từng câu thì mở bản gốc đặt cạnh trang này: <a href="https://arxiv.org/pdf/1809.02573">PDF trên arXiv</a> hoặc <a href="https://ar5iv.labs.arxiv.org/html/1809.02573">bản HTML (ar5iv)</a>.</p>
+  <div class="legend"><span><i class="sw paper"></i>nội dung bài báo (tiếng Việt)</span><span><i class="sw" style="background:var(--good-bg);border-color:var(--good)"></i>mục đích của mục</span></div>
+</header>
+
+
+
+<section class="history" aria-labelledby="hist-h" id="lich-su">
+  <h2 id="hist-h">Cây lịch sử: các bài báo về ánh xạ qubit</h2>
+  <p class="lede">Mỗi hàng là một <b>hướng nghiên cứu</b>, trục ngang là <b>năm</b>. Đường nối có <b>màu và kiểu nét theo loại quan hệ</b> (xem chú thích); rê chuột lên đường nối để xem tên loại. Chấm tô đặc là dòng SABRE. Bấm vào một bài để xem nó giải quyết được gì.</p>
+  <div class="elegend"><span><i class="ek improve"></i>Cải tiến trực tiếp</span><span><i class="ek compare"></i>So sánh, lấy làm đối thủ</span><span><i class="ek theory"></i>Dựa trên kết quả lý thuyết</span><span><i class="ek group"></i>Cùng nhóm tác giả, đổi hướng</span><span><i class="ek measure"></i>Dùng để đo, chỉ ra điểm yếu</span><span><i class="ek parallel"></i>Cùng thời, bổ sung cho nhau</span></div>
+  <div class="treewrap"><svg viewBox="0 0 1040 480" width="1040" height="480" role="img" aria-label="Cây lịch sử các bài báo về ánh xạ qubit, 2014 đến 2024">
+<line class="grid" x1="170" y1="18" x2="170" y2="470"/><text class="yr-t" x="170" y="14" text-anchor="middle">2014</text>
+<line class="grid" x1="248" y1="18" x2="248" y2="470"/><text class="yr-t" x="248" y="14" text-anchor="middle">2015</text>
+<line class="grid" x1="326" y1="18" x2="326" y2="470"/><text class="yr-t" x="326" y="14" text-anchor="middle">2016</text>
+<line class="grid" x1="404" y1="18" x2="404" y2="470"/><text class="yr-t" x="404" y="14" text-anchor="middle">2017</text>
+<line class="grid" x1="482" y1="18" x2="482" y2="470"/><text class="yr-t" x="482" y="14" text-anchor="middle">2018</text>
+<line class="grid" x1="560" y1="18" x2="560" y2="470"/><text class="yr-t" x="560" y="14" text-anchor="middle">2019</text>
+<line class="grid" x1="638" y1="18" x2="638" y2="470"/><text class="yr-t" x="638" y="14" text-anchor="middle">2020</text>
+<line class="grid" x1="716" y1="18" x2="716" y2="470"/><text class="yr-t" x="716" y="14" text-anchor="middle">2021</text>
+<line class="grid" x1="794" y1="18" x2="794" y2="470"/><text class="yr-t" x="794" y="14" text-anchor="middle">2022</text>
+<line class="grid" x1="872" y1="18" x2="872" y2="470"/><text class="yr-t" x="872" y="14" text-anchor="middle">2023</text>
+<line class="grid" x1="950" y1="18" x2="950" y2="470"/><text class="yr-t" x="950" y="14" text-anchor="middle">2024</text>
+<line class="lane" x1="160" y1="46" x2="1030" y2="46"/><text class="lane-t" x="8" y="50">Nền tảng, độ phức tạp</text>
+<line class="lane" x1="160" y1="108" x2="1030" y2="108"/><text class="lane-t" x="8" y="112">Giải tối ưu (solver)</text>
+<line class="lane" x1="160" y1="170" x2="1030" y2="170"/><text class="lane-t" x="8" y="174">Heuristic tìm kiếm</text>
+<line class="lane" x1="160" y1="232" x2="1030" y2="232"/><text class="lane-t" x="8" y="236">Theo nhiễu phần cứng</text>
+<line class="lane" x1="160" y1="294" x2="1030" y2="294"/><text class="lane-t" x="8" y="298">Tối ưu kết hợp cổng</text>
+<line class="lane" x1="160" y1="356" x2="1030" y2="356"/><text class="lane-t" x="8" y="360">Học máy</text>
+<line class="lane" x1="160" y1="418" x2="1030" y2="418"/><text class="lane-t" x="8" y="422">Đánh giá, bộ mạch chuẩn</text>
+<path class="edge group" d="M170,108 C332,108 332,170 494,170"><title>Cùng nhóm tác giả, đổi hướng</title></path>
+<path class="edge improve" d="M170,108 C416,108 416,108 661,108"><title>Cải tiến trực tiếp</title></path>
+<path class="edge compare" d="M381,170 C437,170 437,170 494,170"><title>So sánh, lấy làm đối thủ</title></path>
+<path class="edge compare" d="M381,170 C490,170 490,170 599,170"><title>So sánh, lấy làm đối thủ</title></path>
+<path class="edge theory" d="M482,46 C521,46 521,170 560,170"><title>Dựa trên kết quả lý thuyết</title></path>
+<path class="edge compare" d="M494,170 C527,170 527,170 560,170"><title>So sánh, lấy làm đối thủ</title></path>
+<path class="edge improve" d="M381,170 C470,170 470,170 560,170"><title>Cải tiến trực tiếp</title></path>
+<path class="edge parallel" d="M560,170 C560,170 560,232 560,232"><title>Cùng thời, bổ sung cho nhau</title></path>
+<path class="edge parallel" d="M560,232 C578,232 578,232 595,232"><title>Cùng thời, bổ sung cho nhau</title></path>
+<path class="edge improve" d="M560,170 C599,170 599,170 638,170"><title>Cải tiến trực tiếp</title></path>
+<path class="edge compare" d="M560,170 C599,170 599,294 638,294"><title>So sánh, lấy làm đối thủ</title></path>
+<path class="edge improve" d="M638,294 C716,294 716,294 794,294"><title>Cải tiến trực tiếp</title></path>
+<path class="edge improve" d="M560,170 C677,170 677,294 794,294"><title>Cải tiến trực tiếp</title></path>
+<path class="edge measure" d="M560,170 C622,170 622,418 685,418"><title>Dùng để đo, chỉ ra điểm yếu</title></path>
+<path class="edge group" d="M661,108 C673,108 673,418 685,418"><title>Cùng nhóm tác giả, đổi hướng</title></path>
+<path class="edge compare" d="M661,108 C728,108 728,108 794,108"><title>So sánh, lấy làm đối thủ</title></path>
+<path class="edge compare" d="M560,170 C677,170 677,108 794,108"><title>So sánh, lấy làm đối thủ</title></path>
+<path class="edge group" d="M661,108 C767,108 767,108 872,108"><title>Cùng nhóm tác giả, đổi hướng</title></path>
+<path class="edge compare" d="M560,170 C611,170 611,356 661,356"><title>So sánh, lấy làm đối thủ</title></path>
+<path class="edge improve" d="M661,356 C806,356 806,356 950,356"><title>Cải tiến trực tiếp</title></path>
+<path class="edge parallel" d="M638,170 C794,170 794,170 950,170"><title>Cùng thời, bổ sung cho nhau</title></path>
+<path class="edge improve" d="M560,170 C755,170 755,170 950,170"><title>Cải tiến trực tiếp</title></path>
+<path class="edge measure" d="M685,418 C786,418 786,418 888,418"><title>Dùng để đo, chỉ ra điểm yếu</title></path>
+<path class="edge improve" d="M888,418 C934,418 934,418 981,418"><title>Cải tiến trực tiếp</title></path>
+<path class="edge group" d="M950,170 C966,170 966,418 981,418"><title>Cùng nhóm tác giả, đổi hướng</title></path>
+<a href="#h-wille14"><circle class="node" cx="170" cy="108" r="7"/><text class="node-t" x="170" y="128" text-anchor="middle">Wille 2014</text></a>
+<a href="#h-qiskit17"><circle class="node" cx="381" cy="170" r="7"/><text class="node-t" x="381" y="159" text-anchor="middle">QISKit mapper 2017</text></a>
+<a href="#h-siraichi18"><circle class="node" cx="482" cy="46" r="7"/><text class="node-t" x="482" y="66" text-anchor="middle">Siraichi 2018</text></a>
+<a href="#h-bka18"><circle class="node" cx="494" cy="170" r="7"/><text class="node-t" x="494" y="190" text-anchor="middle">BKA (A*) 2018</text></a>
+<a href="#h-sabre19"><circle class="node sabre" cx="560" cy="170" r="7"/><text class="node-t" x="560" y="159" text-anchor="middle">SABRE 2019</text></a>
+<a href="#h-murali19"><circle class="node" cx="560" cy="232" r="7"/><text class="node-t" x="560" y="221" text-anchor="middle">Murali 2019</text></a>
+<a href="#h-tannu19"><circle class="node" cx="595" cy="232" r="7"/><text class="node-t" x="595" y="252" text-anchor="middle">Tannu 2019</text></a>
+<a href="#h-tket19"><circle class="node" cx="599" cy="170" r="7"/><text class="node-t" x="599" y="190" text-anchor="middle">tket 2019</text></a>
+<a href="#h-zhu20"><circle class="node" cx="638" cy="170" r="7"/><text class="node-t" x="638" y="159" text-anchor="middle">Zhu 2020</text></a>
+<a href="#h-itoko20"><circle class="node" cx="638" cy="294" r="7"/><text class="node-t" x="638" y="283" text-anchor="middle">Itoko 2020</text></a>
+<a href="#h-olsq20"><circle class="node" cx="661" cy="108" r="7"/><text class="node-t" x="661" y="97" text-anchor="middle">OLSQ 2020</text></a>
+<a href="#h-queko20"><circle class="node" cx="685" cy="418" r="7"/><text class="node-t" x="685" y="438" text-anchor="middle">QUEKO 2020</text></a>
+<a href="#h-pozzi20"><circle class="node" cx="661" cy="356" r="7"/><text class="node-t" x="661" y="345" text-anchor="middle">Pozzi 2020</text></a>
+<a href="#h-satmap22"><circle class="node" cx="794" cy="108" r="7"/><text class="node-t" x="794" y="128" text-anchor="middle">SATMAP 2022</text></a>
+<a href="#h-nassc22"><circle class="node" cx="794" cy="294" r="7"/><text class="node-t" x="794" y="314" text-anchor="middle">NASSC 2022</text></a>
+<a href="#h-olsq2_23"><circle class="node" cx="872" cy="108" r="7"/><text class="node-t" x="872" y="97" text-anchor="middle">OLSQ2 2023</text></a>
+<a href="#h-bench23"><circle class="node" cx="888" cy="418" r="7"/><text class="node-t" x="888" y="407" text-anchor="middle">QASMBench, MQT Bench 2023</text></a>
+<a href="#h-light24"><circle class="node sabre" cx="950" cy="170" r="7"/><text class="node-t" x="950" y="159" text-anchor="middle">LightSABRE 2024</text></a>
+<a href="#h-kremer24"><circle class="node" cx="950" cy="356" r="7"/><text class="node-t" x="950" y="376" text-anchor="middle">IBM RL 2024</text></a>
+<a href="#h-benchpress24"><circle class="node" cx="981" cy="418" r="7"/><text class="node-t" x="981" y="438" text-anchor="middle">Benchpress 2024</text></a>
+</svg></div>
+  <div class="why">
+  <h3>Vì sao các hướng nối, hoặc không nối, với nhau</h3>
+  <ol>
+    <li><b>Mọi hướng bắt đầu từ cùng một sự thật: bài toán là NP-complete</b> (Siraichi 2018). Nghĩa là phải chọn: hoặc <b>đúng tối ưu nhưng chậm</b> (solver), hoặc <b>nhanh nhưng không đảm bảo</b> (heuristic). Hai hàng “Giải tối ưu” và “Heuristic” là hai cách trả lời cho cùng một đánh đổi, nên phần lớn thời gian chúng phát triển <b>song song</b>, không kế thừa nhau.</li>
+    <li><b>Wille 2014 và QISKit mapper 2017 không nối với nhau</b> vì ra đời trong hai bối cảnh khác hẳn. Wille 2014 là nghiên cứu học thuật cho chip <b>giả định</b> dạng đường thẳng, trước khi có chip thật trên mây. QISKit mapper là <b>công cụ kỹ thuật</b> IBM viết nhanh để chương trình chạy được trên chip thật của họ, không xuất phát từ dòng nghiên cứu đó. Hai dòng chỉ gặp nhau năm 2018, khi chính nhóm của Wille (Zulehner, Paler, Wille) làm BKA cho chip IBM và so với QISKit mapper.</li>
+    <li><b>Solver và heuristic gặp nhau chủ yếu qua việc so sánh và đo lường</b>, không qua việc dùng lại thuật toán: nhóm Wille chuyển từ solver sang heuristic khi chip lớn lên; QUEKO dùng hiểu biết từ solver để đo heuristic; SATMAP so với cả OLSQ và SABRE để cho thấy đánh đổi chất lượng–tốc độ.</li>
+    <li><b>Hàng “Theo nhiễu” đi song song với SABRE</b>, cùng hội nghị ASPLOS 2019. SABRE coi mọi qubit như nhau; Murali và Tannu coi số SWAP là thứ yếu và tập trung chọn qubit tốt. Hai ý bổ sung nhau, và Qiskit hiện kết hợp chúng theo thứ tự: route bằng SABRE, rồi chọn vùng qubit ít lỗi.</li>
+    <li><b>Hàng “Tối ưu kết hợp cổng” là phản ứng với một giả thiết của SABRE</b>: mỗi SWAP luôn tốn 3 CNOT và thứ tự cổng cố định. Itoko và NASSC chỉ ra giả thiết này làm phí cổng.</li>
+    <li><b>Hàng “Học máy” giữ khung của SABRE</b> (mỗi bước chọn một SWAP), chỉ thay hàm điểm viết tay bằng mô hình học được. Vì vậy nó nối từ SABRE chứ không từ solver.</li>
+    <li><b>Hàng “Đánh giá” ra đời vì cách đo của các bài trước yếu</b>: SABRE báo “tốt nhất trong 5 lần” trên mạch nhỏ, không có khoảng tin cậy. QUEKO cho thước đo tối ưu, các bộ mạch chuẩn cho sân chơi chung. Benchmark bạn đang xây thuộc đúng hàng này.</li>
+  </ol>
+</div>
+  <details class="rels" open><summary>Tất cả các mối quan hệ (25 đường nối) và giải thích</summary><div class="tablewrap"><table class="reltab"><thead><tr><th>Từ → tới</th><th>Loại quan hệ</th><th>Giải thích</th></tr></thead><tbody><tr><td><a href="#h-wille14">Wille 2014</a> → <a href="#h-bka18">BKA (A*) 2018</a></td><td><span class="ekl"><i class="ek group"></i>Cùng nhóm tác giả, đổi hướng</span></td><td>Cùng nhóm của Robert Wille. Năm 2014 nhóm giải <b>tối ưu</b> cho chip 1D giả định; khi chip IBM thật xuất hiện (lớn hơn, hình dạng bất kỳ), solver không còn chạy kịp nên nhóm chuyển sang <b>heuristic A*</b>. Đây là cầu nối giữa hai hướng solver và heuristic.</td></tr><tr><td><a href="#h-wille14">Wille 2014</a> → <a href="#h-olsq20">OLSQ 2020</a></td><td><span class="ekl"><i class="ek improve"></i>Cải tiến trực tiếp</span></td><td>Cùng hướng solver. OLSQ mô hình hóa bài toán gọn hơn nên solver giải được mạch lớn hơn nhiều so với các cách tối ưu kiểu 2014.</td></tr><tr><td><a href="#h-qiskit17">QISKit mapper 2017</a> → <a href="#h-bka18">BKA (A*) 2018</a></td><td><span class="ekl"><i class="ek compare"></i>So sánh, lấy làm đối thủ</span></td><td>BKA được thiết kế cho chính các chip IBM QX và so với bộ ánh xạ của QISKit: tốt hơn và nhanh hơn. Bộ ánh xạ QISKit là mốc “công cụ thực tế” mà nghiên cứu học thuật phải vượt.</td></tr><tr><td><a href="#h-qiskit17">QISKit mapper 2017</a> → <a href="#h-tket19">tket 2019</a></td><td><span class="ekl"><i class="ek compare"></i>So sánh, lấy làm đối thủ</span></td><td>tket là trình biên dịch của một công ty khác (Cambridge Quantum), nên tự nhiên so với công cụ của IBM.</td></tr><tr><td><a href="#h-siraichi18">Siraichi 2018</a> → <a href="#h-sabre19">SABRE 2019</a></td><td><span class="ekl"><i class="ek theory"></i>Dựa trên kết quả lý thuyết</span></td><td>SABRE dẫn kết quả <b>NP-complete</b> của Siraichi để biện minh cho việc dùng heuristic thay vì tìm lời giải tối ưu.</td></tr><tr><td><a href="#h-bka18">BKA (A*) 2018</a> → <a href="#h-sabre19">SABRE 2019</a></td><td><span class="ekl"><i class="ek compare"></i>So sánh, lấy làm đối thủ</span></td><td>BKA là “thuật toán tốt nhất đã biết” mà SABRE so sánh. Ba điểm yếu của BKA (hàm mũ, ánh xạ đầu kém, không chỉnh được depth) chính là ba thứ SABRE sửa.</td></tr><tr><td><a href="#h-qiskit17">QISKit mapper 2017</a> → <a href="#h-sabre19">SABRE 2019</a></td><td><span class="ekl"><i class="ek improve"></i>Cải tiến trực tiếp</span></td><td>Về sau SABRE <b>thay thế</b> bộ ánh xạ ngẫu nhiên này để thành mặc định trong Qiskit.</td></tr><tr><td><a href="#h-sabre19">SABRE 2019</a> → <a href="#h-murali19">Murali 2019</a></td><td><span class="ekl"><i class="ek parallel"></i>Cùng thời, bổ sung cho nhau</span></td><td>Cùng hội nghị ASPLOS 2019 nhưng giải hai câu hỏi khác nhau: SABRE giảm <b>số SWAP</b>, Murali chọn <b>qubit ít lỗi</b>. Không cạnh tranh mà bổ sung; Qiskit hiện nay chạy nối tiếp cả hai ý (SABRE route trước, rồi VF2PostLayout chọn vùng qubit ít lỗi).</td></tr><tr><td><a href="#h-murali19">Murali 2019</a> → <a href="#h-tannu19">Tannu 2019</a></td><td><span class="ekl"><i class="ek parallel"></i>Cùng thời, bổ sung cho nhau</span></td><td>Hai bài cùng năm, cùng hội nghị, cùng phát hiện: lỗi khác nhau giữa các qubit, nên ánh xạ phải biết chip nào yếu ở đâu.</td></tr><tr><td><a href="#h-sabre19">SABRE 2019</a> → <a href="#h-zhu20">Zhu 2020</a></td><td><span class="ekl"><i class="ek improve"></i>Cải tiến trực tiếp</span></td><td>Giữ nguyên khung SABRE, chỉ thay phần <b>nhìn trước</b> cố định bằng nhìn trước động.</td></tr><tr><td><a href="#h-sabre19">SABRE 2019</a> → <a href="#h-itoko20">Itoko 2020</a></td><td><span class="ekl"><i class="ek compare"></i>So sánh, lấy làm đối thủ</span></td><td>Itoko (IBM) chỉ ra rằng SABRE và các router lúc đó coi thứ tự cổng là cố định; nếu đổi thứ tự cổng giao hoán thì cần ít SWAP hơn.</td></tr><tr><td><a href="#h-itoko20">Itoko 2020</a> → <a href="#h-nassc22">NASSC 2022</a></td><td><span class="ekl"><i class="ek improve"></i>Cải tiến trực tiếp</span></td><td>Cùng ý “nhìn cả các cổng xung quanh SWAP”; NASSC đưa ý này vào ngay hàm chấm điểm của SABRE.</td></tr><tr><td><a href="#h-sabre19">SABRE 2019</a> → <a href="#h-nassc22">NASSC 2022</a></td><td><span class="ekl"><i class="ek improve"></i>Cải tiến trực tiếp</span></td><td>NASSC sửa giả thiết “mỗi SWAP = 3 CNOT” của SABRE: SWAP cạnh một CNOT có thể gộp lại rẻ hơn.</td></tr><tr><td><a href="#h-sabre19">SABRE 2019</a> → <a href="#h-queko20">QUEKO 2020</a></td><td><span class="ekl"><i class="ek measure"></i>Dùng để đo, chỉ ra điểm yếu</span></td><td>QUEKO đo SABRE (cùng các công cụ khác) trên mạch biết trước tối ưu và thấy còn <b>xa tối ưu</b>. Đây là chỗ hai hướng gặp nhau: solver làm thước đo cho heuristic.</td></tr><tr><td><a href="#h-olsq20">OLSQ 2020</a> → <a href="#h-queko20">QUEKO 2020</a></td><td><span class="ekl"><i class="ek group"></i>Cùng nhóm tác giả, đổi hướng</span></td><td>Cùng tác giả (Tan, Cong). Làm solver tối ưu xong, nhóm dùng hiểu biết đó để tạo mạch có đáp án tối ưu biết trước, rồi đo các heuristic.</td></tr><tr><td><a href="#h-olsq20">OLSQ 2020</a> → <a href="#h-satmap22">SATMAP 2022</a></td><td><span class="ekl"><i class="ek compare"></i>So sánh, lấy làm đối thủ</span></td><td>SATMAP so với OLSQ và mở rộng được tới mạch lớn hơn bằng cách chia nhỏ mạch.</td></tr><tr><td><a href="#h-sabre19">SABRE 2019</a> → <a href="#h-satmap22">SATMAP 2022</a></td><td><span class="ekl"><i class="ek compare"></i>So sánh, lấy làm đối thủ</span></td><td>SATMAP cũng so với SABRE: ít cổng hơn nhưng chậm hơn nhiều bậc. Đây là đánh đổi chất lượng–tốc độ giữa hai hướng.</td></tr><tr><td><a href="#h-olsq20">OLSQ 2020</a> → <a href="#h-olsq2_23">OLSQ2 2023</a></td><td><span class="ekl"><i class="ek group"></i>Cùng nhóm tác giả, đổi hướng</span></td><td>Cùng nhóm, phiên bản mở rộng được lên mạch lớn hơn.</td></tr><tr><td><a href="#h-sabre19">SABRE 2019</a> → <a href="#h-pozzi20">Pozzi 2020</a></td><td><span class="ekl"><i class="ek compare"></i>So sánh, lấy làm đối thủ</span></td><td>Học máy giữ nguyên khung “chọn một SWAP mỗi bước” của dòng heuristic, chỉ thay hàm điểm viết tay bằng chính sách học được.</td></tr><tr><td><a href="#h-pozzi20">Pozzi 2020</a> → <a href="#h-kremer24">IBM RL 2024</a></td><td><span class="ekl"><i class="ek improve"></i>Cải tiến trực tiếp</span></td><td>Cùng ý dùng học tăng cường; bài của IBM đưa lên quy mô thực tế và vào dịch vụ của IBM.</td></tr><tr><td><a href="#h-zhu20">Zhu 2020</a> → <a href="#h-light24">LightSABRE 2024</a></td><td><span class="ekl"><i class="ek parallel"></i>Cùng thời, bổ sung cho nhau</span></td><td>Cùng hướng chỉnh phần nhìn trước của SABRE; LightSABRE chọn cách khác (một lớp, trọng số theo số qubit).</td></tr><tr><td><a href="#h-sabre19">SABRE 2019</a> → <a href="#h-light24">LightSABRE 2024</a></td><td><span class="ekl"><i class="ek improve"></i>Cải tiến trực tiếp</span></td><td>Phiên bản kỹ thuật của SABRE trong Qiskit: viết lại bằng Rust, thêm nhiều lần thử, xử lý hòa điểm và kẹt.</td></tr><tr><td><a href="#h-queko20">QUEKO 2020</a> → <a href="#h-bench23">QASMBench, MQT Bench 2023</a></td><td><span class="ekl"><i class="ek measure"></i>Dùng để đo, chỉ ra điểm yếu</span></td><td>Sau QUEKO, cộng đồng thấy cần các bộ mạch chung, lớn, nhiều loại để so sánh công bằng.</td></tr><tr><td><a href="#h-bench23">QASMBench, MQT Bench 2023</a> → <a href="#h-benchpress24">Benchpress 2024</a></td><td><span class="ekl"><i class="ek improve"></i>Cải tiến trực tiếp</span></td><td>Benchpress gom nhiều phép thử để so các bộ công cụ trên cùng một khung.</td></tr><tr><td><a href="#h-light24">LightSABRE 2024</a> → <a href="#h-benchpress24">Benchpress 2024</a></td><td><span class="ekl"><i class="ek group"></i>Cùng nhóm tác giả, đổi hướng</span></td><td>Cùng phía IBM/Qiskit: Benchpress đo Qiskit (có LightSABRE) với các bộ công cụ khác, nên khi Qiskit thắng cần đọc cẩn thận.</td></tr></tbody></table></div></details>
+  <h3 class="hsub">Từng bài: giải quyết được gì</h3>
+  <div class="hgrid"><article class="hcard" id="h-wille14">
+  <div class="hmeta"><span class="yr">2014</span><span class="lane-chip exact">Giải tối ưu (solver)</span></div>
+  <h3>Wille</h3>
+  <div class="htitle"><i>Optimal SWAP Gate Insertion for Nearest Neighbor Quantum Circuits</i><br>Wille, Lye, Drechsler · ASP-DAC 2014</div>
+  <p><b>Giải quyết được:</b> Chèn SWAP <b>tối ưu</b> cho chip qubit xếp thành một đường thẳng (1D), bằng cách đưa bài toán cho solver.</p>
+  <p class="hmiss"><b>Còn thiếu:</b> Chỉ cho chip 1D lý tưởng và mạch nhỏ; chip thật có hình dạng kết nối khác.</p>
+  <div class="hrel"><span><i class="ek group"></i>Cùng nhóm tác giả, đổi hướng → <a href="#h-bka18">BKA (A*) 2018</a></span><span><i class="ek improve"></i>Cải tiến trực tiếp → <a href="#h-olsq20">OLSQ 2020</a></span></div>
+</article>
+<article class="hcard" id="h-qiskit17">
+  <div class="hmeta"><span class="yr">2017</span><span class="lane-chip heur">Heuristic tìm kiếm</span></div>
+  <h3>QISKit mapper</h3>
+  <div class="htitle"><i>Bộ ánh xạ mặc định của QISKit (phần mềm, không phải bài báo)</i><br>IBM · 2017</div>
+  <p><b>Giải quyết được:</b> Chạy được trên chip IBM thật: chia mạch thành lớp, tìm ngẫu nhiên có dẫn hướng một ánh xạ cho từng lớp.</p>
+  <p class="hmiss"><b>Còn thiếu:</b> Kết quả dao động, chất lượng chưa cao.</p>
+  <div class="hrel"><span><i class="ek compare"></i>So sánh, lấy làm đối thủ → <a href="#h-bka18">BKA (A*) 2018</a></span><span><i class="ek compare"></i>So sánh, lấy làm đối thủ → <a href="#h-tket19">tket 2019</a></span><span><i class="ek improve"></i>Cải tiến trực tiếp → <a href="#h-sabre19">SABRE 2019</a></span></div>
+</article>
+<article class="hcard" id="h-siraichi18">
+  <div class="hmeta"><span class="yr">2018</span><span class="lane-chip found">Nền tảng, độ phức tạp</span></div>
+  <h3>Siraichi</h3>
+  <div class="htitle"><i>Qubit Allocation</i><br>Siraichi, Santos, Collange, Pereira · CGO 2018</div>
+  <p><b>Giải quyết được:</b> Chứng minh bài toán ánh xạ qubit là <b>NP-complete</b>; đưa ra cách giải chính xác bằng quy hoạch động và một heuristic tham lam.</p>
+  <p class="hmiss"><b>Còn thiếu:</b> Cách chính xác chỉ chạy được tới khoảng 8 qubit; heuristic quá đơn giản.</p>
+  <div class="hrel"><span><i class="ek theory"></i>Dựa trên kết quả lý thuyết → <a href="#h-sabre19">SABRE 2019</a></span></div>
+</article>
+<article class="hcard" id="h-bka18">
+  <div class="hmeta"><span class="yr">2018</span><span class="lane-chip heur">Heuristic tìm kiếm</span></div>
+  <h3>BKA (A*)</h3>
+  <div class="htitle"><i>An Efficient Methodology for Mapping Quantum Circuits to the IBM QX Architectures</i><br>Zulehner, Paler, Wille · DATE 2018, IEEE TCAD 2019</div>
+  <p><b>Giải quyết được:</b> Tìm kiếm <b>A*</b> theo từng lớp cổng; ánh xạ được mạch lớn lên chip IBM QX, tốt và nhanh hơn bộ ánh xạ của IBM. Là “thuật toán tốt nhất” mà SABRE so sánh.</p>
+  <p class="hmiss"><b>Còn thiếu:</b> Thời gian và bộ nhớ tăng theo hàm mũ; ánh xạ ban đầu chỉ nhìn vài cổng đầu.</p>
+  <div class="hrel"><span><i class="ek group"></i>Cùng nhóm tác giả, đổi hướng ← <a href="#h-wille14">Wille 2014</a></span><span><i class="ek compare"></i>So sánh, lấy làm đối thủ ← <a href="#h-qiskit17">QISKit mapper 2017</a></span><span><i class="ek compare"></i>So sánh, lấy làm đối thủ → <a href="#h-sabre19">SABRE 2019</a></span></div>
+</article>
+<article class="hcard here" id="h-sabre19">
+  <div class="hmeta"><span class="yr">2019</span><span class="lane-chip heur">Heuristic tìm kiếm</span></div>
+  <h3>SABRE</h3>
+  <div class="htitle"><i>Tackling the Qubit Mapping Problem for NISQ-Era Quantum Devices</i><br>Li, Ding, Xie · ASPLOS 2019</div>
+  <p><b>Giải quyết được:</b> Chỉ xét SWAP quanh front layer (đa thức thay vì hàm mũ), <b>duyệt ngược</b> để chọn ánh xạ ban đầu, <b>decay</b> để chỉnh depth và số cổng. Bài đang đọc trên trang này.</p>
+  <p class="hmiss"><b>Còn thiếu:</b> Không biết khoảng cách tới tối ưu; không tính nhiễu; không xử lý khi hòa điểm hoặc bị kẹt.</p>
+  <div class="hrel"><span><i class="ek theory"></i>Dựa trên kết quả lý thuyết ← <a href="#h-siraichi18">Siraichi 2018</a></span><span><i class="ek compare"></i>So sánh, lấy làm đối thủ ← <a href="#h-bka18">BKA (A*) 2018</a></span><span><i class="ek improve"></i>Cải tiến trực tiếp ← <a href="#h-qiskit17">QISKit mapper 2017</a></span><span><i class="ek parallel"></i>Cùng thời, bổ sung cho nhau → <a href="#h-murali19">Murali 2019</a></span><span><i class="ek improve"></i>Cải tiến trực tiếp → <a href="#h-zhu20">Zhu 2020</a></span><span><i class="ek compare"></i>So sánh, lấy làm đối thủ → <a href="#h-itoko20">Itoko 2020</a></span><span><i class="ek improve"></i>Cải tiến trực tiếp → <a href="#h-nassc22">NASSC 2022</a></span><span><i class="ek measure"></i>Dùng để đo, chỉ ra điểm yếu → <a href="#h-queko20">QUEKO 2020</a></span><span><i class="ek compare"></i>So sánh, lấy làm đối thủ → <a href="#h-satmap22">SATMAP 2022</a></span><span><i class="ek compare"></i>So sánh, lấy làm đối thủ → <a href="#h-pozzi20">Pozzi 2020</a></span><span><i class="ek improve"></i>Cải tiến trực tiếp → <a href="#h-light24">LightSABRE 2024</a></span></div>
+</article>
+<article class="hcard" id="h-murali19">
+  <div class="hmeta"><span class="yr">2019</span><span class="lane-chip noise">Theo nhiễu phần cứng</span></div>
+  <h3>Murali</h3>
+  <div class="htitle"><i>Noise-Adaptive Compiler Mappings for NISQ Computers</i><br>Murali, Baker, Javadi-Abhari, Chong, Martonosi · ASPLOS 2019</div>
+  <p><b>Giải quyết được:</b> Dùng số liệu hiệu chuẩn hằng ngày của chip để đặt qubit lên chỗ <b>ít lỗi</b>; tăng rõ xác suất chạy đúng trên máy thật.</p>
+  <p class="hmiss"><b>Còn thiếu:</b> Dùng solver nên chậm với mạch lớn.</p>
+  <div class="hrel"><span><i class="ek parallel"></i>Cùng thời, bổ sung cho nhau ← <a href="#h-sabre19">SABRE 2019</a></span><span><i class="ek parallel"></i>Cùng thời, bổ sung cho nhau → <a href="#h-tannu19">Tannu 2019</a></span></div>
+</article>
+<article class="hcard" id="h-tannu19">
+  <div class="hmeta"><span class="yr">2019</span><span class="lane-chip noise">Theo nhiễu phần cứng</span></div>
+  <h3>Tannu</h3>
+  <div class="htitle"><i>Not All Qubits Are Created Equal</i><br>Tannu, Qureshi · ASPLOS 2019</div>
+  <p><b>Giải quyết được:</b> Chỉ ra lỗi khác nhau nhiều giữa các qubit và cạnh; ánh xạ <b>tránh qubit, cạnh yếu</b> để tăng độ tin cậy.</p>
+  <p class="hmiss"><b>Còn thiếu:</b> Chủ yếu đánh giá trên chip IBM thời đó.</p>
+  <div class="hrel"><span><i class="ek parallel"></i>Cùng thời, bổ sung cho nhau ← <a href="#h-murali19">Murali 2019</a></span></div>
+</article>
+<article class="hcard" id="h-tket19">
+  <div class="hmeta"><span class="yr">2019</span><span class="lane-chip heur">Heuristic tìm kiếm</span></div>
+  <h3>tket</h3>
+  <div class="htitle"><i>On the Qubit Routing Problem</i><br>Cowtan, Dilkes, Duncan, Krajenbrink, Simmons, Sivarajah · TQC 2019</div>
+  <p><b>Giải quyết được:</b> Router của tket (Cambridge Quantum): dùng được cho mọi kiến trúc, nhanh, kết quả tốt; là đối thủ thường gặp của SABRE.</p>
+  <p class="hmiss"><b>Còn thiếu:</b> Cũng là heuristic, không đảm bảo tối ưu.</p>
+  <div class="hrel"><span><i class="ek compare"></i>So sánh, lấy làm đối thủ ← <a href="#h-qiskit17">QISKit mapper 2017</a></span></div>
+</article>
+<article class="hcard" id="h-zhu20">
+  <div class="hmeta"><span class="yr">2020</span><span class="lane-chip heur">Heuristic tìm kiếm</span></div>
+  <h3>Zhu</h3>
+  <div class="htitle"><i>A Dynamic Look-Ahead Heuristic for the Qubit Mapping Problem of NISQ Computers</i><br>Zhu, Guan, Cheng · IEEE TCAD 2020</div>
+  <p><b>Giải quyết được:</b> Thay tập nhìn trước cố định của SABRE bằng nhìn trước <b>động</b>, giảm số cổng thêm vào.</p>
+  <p class="hmiss"><b>Còn thiếu:</b> Cải tiến nhỏ trên khung SABRE; chưa thành mặc định trong Qiskit.</p>
+  <div class="hrel"><span><i class="ek improve"></i>Cải tiến trực tiếp ← <a href="#h-sabre19">SABRE 2019</a></span><span><i class="ek parallel"></i>Cùng thời, bổ sung cho nhau → <a href="#h-light24">LightSABRE 2024</a></span></div>
+</article>
+<article class="hcard" id="h-itoko20">
+  <div class="hmeta"><span class="yr">2020</span><span class="lane-chip gate">Tối ưu kết hợp cổng</span></div>
+  <h3>Itoko</h3>
+  <div class="htitle"><i>Optimization of Quantum Circuit Mapping using Gate Transformation and Commutation</i><br>Itoko, Raymond, Imamichi, Matsuo · Integration 2020</div>
+  <p><b>Giải quyết được:</b> Khi route, cho phép <b>đổi thứ tự các cổng giao hoán</b> và biến đổi cổng, nên chạy được nhiều cổng hơn trước khi phải chèn SWAP.</p>
+  <p class="hmiss"><b>Còn thiếu:</b> Phụ thuộc cấu trúc mạch; lợi ít với mạch không có nhiều cổng giao hoán.</p>
+  <div class="hrel"><span><i class="ek compare"></i>So sánh, lấy làm đối thủ ← <a href="#h-sabre19">SABRE 2019</a></span><span><i class="ek improve"></i>Cải tiến trực tiếp → <a href="#h-nassc22">NASSC 2022</a></span></div>
+</article>
+<article class="hcard" id="h-olsq20">
+  <div class="hmeta"><span class="yr">2020</span><span class="lane-chip exact">Giải tối ưu (solver)</span></div>
+  <h3>OLSQ</h3>
+  <div class="htitle"><i>Optimal Layout Synthesis for Quantum Computing</i><br>Tan, Cong · ICCAD 2020</div>
+  <p><b>Giải quyết được:</b> Mô hình hóa ánh xạ và routing thành bài toán cho solver, cho lời giải <b>tối ưu</b> (depth hoặc số SWAP) với mạch nhỏ–vừa, nhanh hơn các cách tối ưu trước rất nhiều.</p>
+  <p class="hmiss"><b>Còn thiếu:</b> Vẫn chậm với mạch lớn.</p>
+  <div class="hrel"><span><i class="ek improve"></i>Cải tiến trực tiếp ← <a href="#h-wille14">Wille 2014</a></span><span><i class="ek group"></i>Cùng nhóm tác giả, đổi hướng → <a href="#h-queko20">QUEKO 2020</a></span><span><i class="ek compare"></i>So sánh, lấy làm đối thủ → <a href="#h-satmap22">SATMAP 2022</a></span><span><i class="ek group"></i>Cùng nhóm tác giả, đổi hướng → <a href="#h-olsq2_23">OLSQ2 2023</a></span></div>
+</article>
+<article class="hcard" id="h-pozzi20">
+  <div class="hmeta"><span class="yr">2020</span><span class="lane-chip ml">Học máy</span></div>
+  <h3>Pozzi</h3>
+  <div class="htitle"><i>Using Reinforcement Learning to Perform Qubit Routing in Quantum Compilers</i><br>Pozzi, Herbert, Sengupta, Mullins · arXiv 2020, ACM TQC 2022</div>
+  <p><b>Giải quyết được:</b> Dùng <b>học tăng cường (reinforcement learning)</b> để chọn SWAP, thay cho hàm heuristic viết tay.</p>
+  <p class="hmiss"><b>Còn thiếu:</b> Phải huấn luyện trước; khó mở rộng lên chip lớn.</p>
+  <div class="hrel"><span><i class="ek compare"></i>So sánh, lấy làm đối thủ ← <a href="#h-sabre19">SABRE 2019</a></span><span><i class="ek improve"></i>Cải tiến trực tiếp → <a href="#h-kremer24">IBM RL 2024</a></span></div>
+</article>
+<article class="hcard" id="h-queko20">
+  <div class="hmeta"><span class="yr">2020</span><span class="lane-chip eval">Đánh giá, bộ mạch chuẩn</span></div>
+  <h3>QUEKO</h3>
+  <div class="htitle"><i>Optimality Study of Existing Quantum Computing Layout Synthesis Tools</i><br>Tan, Cong · IEEE Transactions on Computers 2021</div>
+  <p><b>Giải quyết được:</b> Tạo bộ mạch <b>biết trước lời giải tối ưu</b>; cho thấy các công cụ heuristic (kể cả SABRE) có thể kém tối ưu <b>nhiều lần</b>.</p>
+  <p class="hmiss"><b>Còn thiếu:</b> Mạch nhân tạo, có thể khác mạch ứng dụng thật.</p>
+  <div class="hrel"><span><i class="ek measure"></i>Dùng để đo, chỉ ra điểm yếu ← <a href="#h-sabre19">SABRE 2019</a></span><span><i class="ek group"></i>Cùng nhóm tác giả, đổi hướng ← <a href="#h-olsq20">OLSQ 2020</a></span><span><i class="ek measure"></i>Dùng để đo, chỉ ra điểm yếu → <a href="#h-bench23">QASMBench, MQT Bench 2023</a></span></div>
+</article>
+<article class="hcard" id="h-satmap22">
+  <div class="hmeta"><span class="yr">2022</span><span class="lane-chip exact">Giải tối ưu (solver)</span></div>
+  <h3>SATMAP</h3>
+  <div class="htitle"><i>Qubit Mapping and Routing via MaxSAT</i><br>Molavi, Xu, Krishnan, Choi, Patel, Albarghouthi, et al. · MICRO 2022</div>
+  <p><b>Giải quyết được:</b> Dùng <b>MaxSAT</b> và chia nhỏ mạch để solver mở rộng được tới mạch lớn hơn; ít cổng hơn heuristic.</p>
+  <p class="hmiss"><b>Còn thiếu:</b> Chậm hơn heuristic nhiều bậc.</p>
+  <div class="hrel"><span><i class="ek compare"></i>So sánh, lấy làm đối thủ ← <a href="#h-olsq20">OLSQ 2020</a></span><span><i class="ek compare"></i>So sánh, lấy làm đối thủ ← <a href="#h-sabre19">SABRE 2019</a></span></div>
+</article>
+<article class="hcard" id="h-nassc22">
+  <div class="hmeta"><span class="yr">2022</span><span class="lane-chip gate">Tối ưu kết hợp cổng</span></div>
+  <h3>NASSC</h3>
+  <div class="htitle"><i>Not All SWAPs Have the Same Cost: A Case for Optimization-Aware Qubit Routing</i><br>Liu, Bello, Zhou · HPCA 2022</div>
+  <p><b>Giải quyết được:</b> Chấm điểm SWAP có tính tới việc <b>gộp được với cổng bên cạnh</b>, nên SWAP thực tế rẻ hơn 3 CNOT; giảm số CNOT so với SABRE.</p>
+  <p class="hmiss"><b>Còn thiếu:</b> Thêm chi phí tính toán khi chấm điểm.</p>
+  <div class="hrel"><span><i class="ek improve"></i>Cải tiến trực tiếp ← <a href="#h-itoko20">Itoko 2020</a></span><span><i class="ek improve"></i>Cải tiến trực tiếp ← <a href="#h-sabre19">SABRE 2019</a></span></div>
+</article>
+<article class="hcard" id="h-olsq2_23">
+  <div class="hmeta"><span class="yr">2023</span><span class="lane-chip exact">Giải tối ưu (solver)</span></div>
+  <h3>OLSQ2</h3>
+  <div class="htitle"><i>Scalable Optimal Layout Synthesis for NISQ Quantum Processors</i><br>Lin, Kimko, Tan, Bjørner, Cong · DAC 2023</div>
+  <p><b>Giải quyết được:</b> Làm solver tối ưu <b>mở rộng</b> được lên mạch lớn hơn nhiều so với OLSQ.</p>
+  <p class="hmiss"><b>Còn thiếu:</b> Vẫn chưa bằng heuristic về tốc độ với chip trăm qubit.</p>
+  <div class="hrel"><span><i class="ek group"></i>Cùng nhóm tác giả, đổi hướng ← <a href="#h-olsq20">OLSQ 2020</a></span></div>
+</article>
+<article class="hcard" id="h-bench23">
+  <div class="hmeta"><span class="yr">2023</span><span class="lane-chip eval">Đánh giá, bộ mạch chuẩn</span></div>
+  <h3>QASMBench, MQT Bench</h3>
+  <div class="htitle"><i>QASMBench; MQT Bench</i><br>Li và cộng sự · ACM TQC 2023; Quetschlich, Burgholzer, Wille · Quantum 2023</div>
+  <p><b>Giải quyết được:</b> Các <b>bộ mạch chuẩn</b> lớn, nhiều loại ứng dụng, dùng chung để so sánh công bằng giữa các trình biên dịch.</p>
+  <p class="hmiss"><b>Còn thiếu:</b> Chỉ cung cấp mạch, không tự kết luận ai tốt hơn.</p>
+  <div class="hrel"><span><i class="ek measure"></i>Dùng để đo, chỉ ra điểm yếu ← <a href="#h-queko20">QUEKO 2020</a></span><span><i class="ek improve"></i>Cải tiến trực tiếp → <a href="#h-benchpress24">Benchpress 2024</a></span></div>
+</article>
+<article class="hcard" id="h-light24">
+  <div class="hmeta"><span class="yr">2024</span><span class="lane-chip heur">Heuristic tìm kiếm</span></div>
+  <h3>LightSABRE</h3>
+  <div class="htitle"><i>LightSABRE: A Lightweight and Enhanced SABRE Algorithm</i><br>Zou, Treinish, Hartman, Ivrii, Lishman · 2024</div>
+  <p><b>Giải quyết được:</b> Bản SABRE <b>đang chạy trong Qiskit</b>: viết bằng Rust, nhiều lần thử song song, chọn ngẫu nhiên khi hòa điểm, “van xả” khi kẹt; nhanh hơn và ít SWAP hơn bản cũ.</p>
+  <p class="hmiss"><b>Còn thiếu:</b> Vẫn là heuristic; cấu hình (ví dụ nhìn trước 1 lớp) chưa chắc tối ưu, như benchmark của bạn gợi ý.</p>
+  <div class="hrel"><span><i class="ek parallel"></i>Cùng thời, bổ sung cho nhau ← <a href="#h-zhu20">Zhu 2020</a></span><span><i class="ek improve"></i>Cải tiến trực tiếp ← <a href="#h-sabre19">SABRE 2019</a></span><span><i class="ek group"></i>Cùng nhóm tác giả, đổi hướng → <a href="#h-benchpress24">Benchpress 2024</a></span></div>
+</article>
+<article class="hcard" id="h-kremer24">
+  <div class="hmeta"><span class="yr">2024</span><span class="lane-chip ml">Học máy</span></div>
+  <h3>IBM RL</h3>
+  <div class="htitle"><i>Practical and Efficient Quantum Circuit Synthesis and Transpiling with Reinforcement Learning</i><br>Kremer, Villar, Paik, Duran, Faro, Cruz-Benito · 2024</div>
+  <p><b>Giải quyết được:</b> Routing và tổng hợp mạch bằng <b>học tăng cường</b> ở quy mô thực tế, dùng trong dịch vụ AI transpiler của IBM.</p>
+  <p class="hmiss"><b>Còn thiếu:</b> Cần mô hình huấn luyện riêng cho từng loại chip.</p>
+  <div class="hrel"><span><i class="ek improve"></i>Cải tiến trực tiếp ← <a href="#h-pozzi20">Pozzi 2020</a></span></div>
+</article>
+<article class="hcard" id="h-benchpress24">
+  <div class="hmeta"><span class="yr">2024</span><span class="lane-chip eval">Đánh giá, bộ mạch chuẩn</span></div>
+  <h3>Benchpress</h3>
+  <div class="htitle"><i>Benchmarking the Performance of Quantum Computing Software</i><br>Nation và cộng sự (IBM) · 2024</div>
+  <p><b>Giải quyết được:</b> So sánh nhiều bộ công cụ (Qiskit, tket, …) trên hàng nghìn phép thử, có đo cả thời gian và chất lượng.</p>
+  <p class="hmiss"><b>Còn thiếu:</b> Do IBM làm, nên cần đọc với con mắt phê phán khi Qiskit thắng.</p>
+  <div class="hrel"><span><i class="ek improve"></i>Cải tiến trực tiếp ← <a href="#h-bench23">QASMBench, MQT Bench 2023</a></span><span><i class="ek group"></i>Cùng nhóm tác giả, đổi hướng ← <a href="#h-light24">LightSABRE 2024</a></span></div>
+</article></div>
+  <p class="small">Danh sách chọn những bài tiêu biểu, không đầy đủ. Tên bài, tác giả và năm ghi theo hiểu biết của người viết trang; nên tra lại trước khi trích dẫn.</p>
+</section>
+
+<div class="titleblock" aria-label="Đầu bài báo">
+  <div class="t">Tackling the Qubit Mapping Problem for NISQ-Era Quantum Devices</div>
+  <div class="a">Gushu Li &nbsp;·&nbsp; Yufei Ding &nbsp;·&nbsp; Yuan Xie</div>
+  <div class="small">ASPLOS 2019 · arXiv:1809.02573</div>
+</div>
+
+<!-- 1 -->
+<section class="row" id="p1">
+  <div class="paper vi">
+<div class="sec">Abstract · Tóm tắt</div>
+<h3>Bài toán và ba ý tưởng</h3>
+<p>Tác giả mở đầu bằng nhận xét: các thuật toán <b>ánh xạ qubit (qubit mapping)</b> có sẵn lúc đó có ba điểm yếu: chạy <b>chậm</b>, chọn <b>ánh xạ ban đầu (initial mapping)</b> kém, và chỉ làm cho một vài loại chip cụ thể.</p>
+<p>Bài báo đề xuất <b>SABRE</b> (SWAP-based BidiREctional heuristic search), một thuật toán tìm kiếm heuristic dựa trên SWAP, duyệt mạch theo hai chiều, và dùng được cho chip có <b>kết nối qubit (qubit coupling)</b> bất kỳ. SABRE dựa trên ba ý tưởng:</p>
+<ul>
+  <li>tìm kiếm trên <b>các SWAP</b> chứ không trên toàn bộ các ánh xạ có thể, nên không bùng nổ theo kích thước;</li>
+  <li><b>duyệt ngược (reverse traversal)</b> mạch để tìm một ánh xạ ban đầu tốt;</li>
+  <li>hiệu ứng <b>decay</b> để điều chỉnh giữa độ sâu mạch (<b>depth</b>) và số cổng (<b>number of gates</b>).</li>
+</ul>
+<p>Kết quả tác giả nêu: so với thuật toán tốt nhất đã biết, SABRE cho kết quả tốt hơn và nhanh hơn theo cấp số mũ (exponential speedup); với các mạch nhỏ, số cổng phải thêm vào giảm khoảng 91% hoặc không cần thêm cổng nào.</p>
+<div class="hist"><div class="histh">Mốc thời gian</div><ul><li><span class="st part">Đã thay đổi</span><div><b>2018: SABRE tốt hơn “thuật toán tốt nhất đã biết” (BKA, Zulehner và cộng sự, 2018).</b><br><span class="now">Hiện nay (2026): BKA không còn là mốc so sánh chính. Sau 2019 có nhiều thuật toán mới (TKET 2020, các cách dùng SAT/ILP, LightSABRE 2024…). SABRE (bản cải tiến LightSABRE) vẫn là thuật toán mặc định trong Qiskit.</span></div></li></ul></div>
+
+  </div>
+  <div class="explain">
+    <h3>Bài báo giải quyết gì</h3>
+    <div class="purpose"><b>Mục đích</b>Tóm cả bài trong một đoạn: bài toán, cách làm, kết quả. Người đọc dựa vào đây để quyết định có đọc tiếp không.</div>
+    <div class="lbl">Giải thích</div>
+    <p>Chip lượng tử chỉ cho phép cổng 2 qubit (CNOT) giữa các qubit <b>nối trực tiếp</b> với nhau. Mạch viết ra thì không quan tâm điều đó, nên trình biên dịch phải chọn chỗ đặt qubit và chèn SWAP. Bài báo đưa ra 3 ý tưởng, và cả ba vẫn còn trong code Qiskit hôm nay:</p>
+    <ul>
+      <li>Tìm theo SWAP: <code>choose_best_swap</code>, bước 10 của trang code.</li>
+      <li>Duyệt ngược: tinh chỉnh xuôi–ngược, bước 7.</li>
+      <li>Decay: <code>with_decay(0.001, 5)</code>, bước 1 và 9.</li>
+    </ul>
+    <p class="crit"><b>Đọc kỹ con số.</b> "Giảm 91% hoặc loại bỏ hoàn toàn" chỉ đúng với các mạch <b>nhỏ</b> (4–5 qubit). Với mạch lớn, mức giảm trung bình chỉ khoảng <b>10%</b> (mục V.A). Đọc abstract, luôn hỏi: con số đẹp nhất được đo trên loại mạch nào?</p>
+  </div>
+</section>
+
+<!-- 1b Introduction -->
+<section class="row" id="intro">
+  <div class="paper vi">
+    <div class="sec">I. Introduction · trình bày theo từng đoạn của tác giả</div>
+    <h3>Vì sao bài toán ánh xạ qubit quan trọng</h3>
+
+    <h4>¶1 · Kỷ nguyên NISQ đã tới</h4>
+    <p>Tác giả mở đầu bằng lý do người ta quan tâm tới máy tính lượng tử: có những bài toán mà thuật toán lượng tử giải nhanh hơn hẳn máy tính thường, tiêu biểu là <b>phân tích số ra thừa số nguyên tố</b> (thuật toán Shor <span class="yr">1994</span>), <b>tìm kiếm trong dữ liệu không có cấu trúc</b> (thuật toán Grover <span class="yr">1996</span>) và <b>mô phỏng các hệ lượng tử</b> (hóa học, vật liệu; ý tưởng do Feynman nêu <span class="yr">1982</span>).</p>
+    <p>Điều tác giả nhấn mạnh là phần cứng không còn là chuyện lý thuyết: các hãng lớn đã chế tạo được chip với số qubit đáng kể (IBM chip 50 qubit <span class="yr">11/2017</span>, Intel chip 49 qubit “Tangle Lake” <span class="yr">1/2018</span>, Google chip 72 qubit “Bristlecone” <span class="yr">3/2018</span>), và IBM còn mở chip thật cho mọi người dùng qua đám mây (dịch vụ IBM Quantum Experience, ra mắt <span class="yr">5/2016</span> với chip 5 qubit). Nghĩa là <b>ai cũng có thể chạy chương trình trên máy lượng tử thật</b>, nên chất lượng của phần mềm biên dịch bắt đầu có ý nghĩa thực tế.</p>
+    <p>Giai đoạn này được gọi là <b>NISQ</b> (Noisy Intermediate-Scale Quantum; thuật ngữ do John Preskill đặt, công bố <span class="yr">1/2018</span>): máy có vài chục tới vài trăm qubit, các qubit còn <b>nhiễu</b>, và <b>chưa có sửa lỗi lượng tử</b>. Mọi lỗi xảy ra trong lúc chạy đều đi thẳng vào kết quả.</p>
+
+    <h4>¶2 · Khoảng cách giữa phần mềm và phần cứng</h4>
+    <p>Người viết chương trình lượng tử làm việc trên một mô hình lý tưởng: qubit không bao giờ hỏng, cổng nào cũng làm được, hai qubit bất kỳ đều tương tác được với nhau. Phần cứng NISQ thật thì ngược lại ở cả ba điểm:</p>
+    <ul>
+      <li>qubit chỉ giữ được trạng thái trong một thời gian ngắn (thời gian sống, coherence time);</li>
+      <li>mỗi cổng đều có xác suất lỗi;</li>
+      <li>chip chỉ hỗ trợ một tập thao tác giới hạn, và chỉ một số cặp qubit được nối với nhau.</li>
+    </ul>
+    <p>Vì vậy chương trình viết theo mô hình lý tưởng <b>không chạy thẳng được</b> trên chip. Phải có một bước trung gian <b>biến đổi chương trình cho hợp với từng chip cụ thể</b>, và biến đổi sao cho chương trình vẫn đúng mà chịu ít ảnh hưởng của lỗi nhất. Đây là lý do có trình biên dịch lượng tử.</p>
+
+    <h4>¶3 · Bài toán ánh xạ qubit</h4>
+    <p>Trong các hạn chế đó, tác giả chọn tập trung vào một hạn chế: <b>kết nối giữa các qubit bị giới hạn</b>. Cổng hai qubit (CNOT) chỉ thực hiện được khi hai qubit vật lý được nối trực tiếp trên chip.</p>
+    <p>Chương trình dùng <b>qubit logic</b>; chip có <b>qubit vật lý</b>. Trình biên dịch phải làm hai việc:</p>
+    <ol>
+      <li>chọn <b>ánh xạ ban đầu</b>: mỗi qubit logic đặt vào qubit vật lý nào;</li>
+      <li>trong lúc chạy mạch, <b>thay đổi ánh xạ</b> (bằng cách chèn SWAP) để mỗi khi cần thực hiện một CNOT thì hai qubit logic của nó đang nằm ở hai qubit vật lý kề nhau.</li>
+    </ol>
+    <p>Tác giả nêu rằng bài toán tìm lời giải tối ưu cho việc này là <b>NP-complete</b>, tức là với mạch lớn không có cách nào vừa nhanh vừa chắc chắn tối ưu, nên cần thuật toán gần đúng (heuristic) tốt.</p>
+
+    <h4>¶4 · Các cách làm trước đây và điểm yếu</h4>
+    <p>Tác giả chia các công trình trước thành ba nhóm và chỉ ra điểm yếu của từng nhóm:</p>
+    <ul>
+      <li><b>Nhóm giải bằng solver</b> (đưa bài toán về dạng mà một bộ giải tổng quát tìm được lời giải tối ưu): cho kết quả tốt nhưng <b>rất chậm</b>, thời gian tăng nhanh theo kích thước, nên chỉ dùng được cho mạch nhỏ.</li>
+      <li><b>Nhóm heuristic cho mô hình lưới lý tưởng</b> (qubit xếp trên một đường thẳng 1D hoặc lưới vuông 2D, mỗi qubit nối với hàng xóm gần nhất): nhanh, nhưng các chip thật có hình dạng kết nối <b>không đều</b> như vậy, nên không áp dụng thẳng được.</li>
+      <li><b>Nhóm thiết kế riêng cho chip IBM</b> (<span class="yr">2017–2018</span>, tiêu biểu là Zulehner và cộng sự <span class="yr">12/2017</span>): xử lý được kết nối bất kỳ, nhưng có ba vấn đề, và đây là ba vấn đề mà SABRE sẽ giải quyết:
+        <ol>
+          <li>tìm kiếm <b>vét cạn</b> trên các ánh xạ có thể, nên chi phí tăng theo hàm mũ khi chip và mạch lớn lên;</li>
+          <li><b>ánh xạ ban đầu</b> được chọn sơ sài, trong khi ánh xạ ban đầu ảnh hưởng lớn tới số SWAP phải chèn sau đó;</li>
+          <li><b>không cho điều chỉnh</b> giữa hai mục tiêu: ít cổng hơn hay mạch nông (depth thấp) hơn.</li>
+        </ol>
+      </li>
+    </ul>
+
+    <h4>¶5 · SABRE giải quyết ra sao</h4>
+    <p>Tác giả trả lời ba điểm yếu trên bằng ba ý tưởng tương ứng:</p>
+    <ul>
+      <li><b>Chỉ xét các SWAP liên quan</b>: thay vì thử mọi ánh xạ, SABRE chỉ xét những SWAP chạm tới các qubit của các cổng sắp phải chạy. Số ứng viên vì vậy nhỏ, không bùng nổ theo kích thước.</li>
+      <li><b>Duyệt ngược để tìm ánh xạ ban đầu</b>: chạy thuật toán qua mạch theo chiều xuôi, rồi chạy trên mạch đảo ngược, lấy ánh xạ cuối cùng làm ánh xạ ban đầu cho lần sau. Mạch lượng tử đảo ngược được, nên ánh xạ "cuối" của mạch ngược chính là một ánh xạ "đầu" tốt cho mạch xuôi.</li>
+      <li><b>Hiệu ứng decay</b>: phạt nhẹ việc dùng lặp lại cùng một qubit trong các SWAP liên tiếp, để SWAP rải ra các qubit khác nhau và chạy song song được, nhờ đó giảm depth. Mức phạt là tham số, nên người dùng điều chỉnh được giữa số cổng và depth.</li>
+    </ul>
+
+    <h4>¶6 · Kết quả chính</h4>
+    <p>Tác giả thử trên chip IBM Q20 Tokyo (20 qubit) với nhiều mạch thử nghiệm, so với thuật toán tốt nhất được biết lúc đó:</p>
+    <ul>
+      <li>với <b>mạch nhỏ</b>: số cổng phải thêm giảm khoảng <b>91%</b>, có mạch không cần thêm cổng nào;</li>
+      <li>với <b>mạch lớn</b>: số cổng thêm vào tốt hơn khoảng <b>10%</b> trung bình, và thời gian chạy nhanh hơn rất nhiều (tác giả gọi là nhanh hơn theo hàm mũ); có những mạch thuật toán đối chứng hết bộ nhớ hoặc quá thời gian còn SABRE vẫn chạy xong;</li>
+      <li>nhờ decay, có thể đổi một ít số cổng để được depth thấp hơn.</li>
+    </ul>
+
+    <h4>¶7 · Đóng góp</h4>
+    <p>Tác giả liệt kê bốn đóng góp:</p>
+    <ol>
+      <li>phân tích những thiếu sót của các cách làm trước và đặt ra các mục tiêu thiết kế cho một thuật toán ánh xạ tốt;</li>
+      <li>thuật toán tìm kiếm dựa trên SWAP, tránh tìm kiếm vét cạn;</li>
+      <li>kỹ thuật duyệt ngược để tạo ánh xạ ban đầu tốt;</li>
+      <li>hiệu ứng decay để điều chỉnh giữa số cổng và depth.</li>
+    </ol>
+
+    <h4>¶8 · Bố cục bài báo</h4>
+    <p>Mục II trình bày kiến thức nền; mục III phân tích bài toán và đặt mục tiêu; mục IV trình bày thuật toán; mục V đánh giá; mục VI nói về giới hạn và hướng phát triển; mục VII các công trình liên quan; mục VIII kết luận.</p>
+<div class="hist"><div class="histh">Mốc thời gian</div><ul><li><span class="st old">Lỗi thời</span><div><b>2017–2018 (¶1): chip lớn nhất cỡ 49–72 qubit: IBM 50 qubit (2017), Intel Tangle Lake 49 qubit (2018), Google Bristlecone 72 qubit (2018).</b><br><span class="now">Hiện nay (2026): IBM đã có Eagle 127 qubit (2021), Osprey 433 (2022), Condor 1.121 (2023), Heron 133/156 (2023–2024); Google có Willow 105 qubit (2024). Các chip 2018 đều đã ngừng dùng.</span></div></li><li><span class="st part">Đã thay đổi</span><div><b>2016–2018 (¶1): IBM mở chip thật qua đám mây (IBM Q Experience, từ 2016).</b><br><span class="now">Hiện nay (2026): Vẫn còn, nay là IBM Quantum Platform; ngoài ra có Amazon Braket, Azure Quantum… Ý chính “ai cũng chạy được trên máy thật” vẫn đúng.</span></div></li><li><span class="st ok">Vẫn đúng</span><div><b>2018 (¶1): thuật ngữ NISQ do John Preskill đặt năm 2018; chưa có sửa lỗi lượng tử.</b><br><span class="now">Hiện nay (2026): Vẫn đang ở giai đoạn NISQ. Đã có thí nghiệm sửa lỗi dưới ngưỡng (Google Willow, 2024), nhưng chưa có máy sửa lỗi đầy đủ chạy được thuật toán lớn. Nên bài toán ánh xạ vẫn quan trọng.</span></div></li><li><span class="st ok">Vẫn đúng</span><div><b>2018 (¶3): bài toán ánh xạ là NP-complete.</b><br><span class="now">Hiện nay (2026): Đây là kết quả toán học, không lỗi thời.</span></div></li><li><span class="st part">Đã thay đổi</span><div><b>2018 (¶4): các nhóm phương pháp trước đó và điểm yếu của chúng.</b><br><span class="now">Hiện nay (2026): Đúng với thời điểm 2018. Ba điểm yếu đó đã được SABRE và các thuật toán sau giải quyết phần lớn.</span></div></li></ul></div>
+<div class="upd"><div class="histh">Lý thuyết trong bài: còn đúng không?</div><ul><li><span class="st rev">Cần xem lại</span><div><b>Bài báo:</b> cách giải bằng solver (tìm lời giải tối ưu) quá chậm, chỉ dùng được cho mạch rất nhỏ.<br><span class="now"><b>Nghiên cứu sau này:</b> Solver đã tiến bộ nhiều: OLSQ (Tan &amp; Cong, ICCAD 2020) và SATMAP (Molavi và cộng sự, MICRO 2022) giải tối ưu hoặc gần tối ưu được các mạch cỡ vừa. Vẫn chậm hơn heuristic rất nhiều, nên với mạch lớn SABRE vẫn là lựa chọn thực tế.</span></div></li></ul></div>
+
+
+  </div>
+  <div class="explain">
+    <h3>Phần giới thiệu dựng lập luận theo 4 bước</h3>
+    <div class="purpose"><b>Mục đích</b>Thuyết phục người đọc rằng bài toán quan trọng, các cách hiện có chưa đủ tốt, và bài báo đóng góp gì cụ thể.</div>
+    <div class="lbl">Giải thích</div>
+    <ol>
+      <li><b>Bối cảnh</b> (¶1–2): phần cứng có thật nhưng còn nhiều hạn chế, nên phần mềm phải thích nghi với từng chip.</li>
+      <li><b>Bài toán</b> (¶3): chọn chỗ đặt qubit và chèn SWAP. NP-complete nên phải dùng heuristic.</li>
+      <li><b>Khoảng trống</b> (¶4): ba điểm yếu của nhóm IBM.</li>
+      <li><b>Đóng góp và bằng chứng</b> (¶5–7).</li>
+    </ol>
+    <p class="note"><b>Học cách viết.</b> Ba điểm yếu ở ¶4 khớp từng cái với ba ý tưởng ở ¶5: vét cạn → chỉ xét SWAP liên quan; ánh xạ đầu kém → duyệt ngược; không điều chỉnh được → decay. Khuôn <i>vấn đề → khoảng trống → cách làm → bằng chứng</i> dùng được cho báo cáo của bạn.</p>
+    <p><b>Nối với Qiskit:</b> "duyệt ngược" là vòng xuôi–ngược trong <code>layout_trial</code> (layout.rs 389-397); decay là <code>with_decay(0.001, 5)</code>.</p>
+    <p class="crit"><b>Đọc kỹ con số.</b> "Giảm 91%" chỉ đúng với mạch <b>nhỏ</b> (4–5 qubit). Với mạch lớn chỉ khoảng <b>10%</b> (mục V.A). Đọc abstract luôn hỏi: con số đẹp nhất đo trên loại mạch nào?</p>
+  </div>
+</section>
+
+<!-- 2a -->
+<section class="row" id="p2a">
+  <div class="paper vi">
+    <div class="sec">II.A QC Software Basics · bối cảnh phần mềm</div>
+    <h3>Qubit, thao tác lượng tử, mạch lượng tử</h3>
+    <p>Mục này dành cho người đọc làm kiến trúc máy tính chưa quen lượng tử. Tác giả trình bày ba khái niệm, theo thứ tự từ nhỏ tới lớn.</p>
+
+    <h4>Qubit</h4>
+    <p>Bit thường chỉ ở một trong hai trạng thái 0 hoặc 1. Qubit có hai trạng thái cơ sở, viết là |0⟩ và |1⟩, nhưng có thể ở <b>chồng chập</b> của cả hai:</p>
+    <div class="eq">|ψ⟩ = α|0⟩ + β|1⟩, &nbsp;&nbsp; |α|² + |β|² = 1</div>
+    <p>α và β là số phức gọi là <b>biên độ</b>. Bình phương độ lớn của biên độ là xác suất: đo qubit sẽ được 0 với xác suất |α|², được 1 với xác suất |β|². Vì tổng xác suất bằng 1 nên có điều kiện |α|² + |β|² = 1.</p>
+    <p>Với nhiều qubit, mỗi tổ hợp trạng thái cơ sở có một biên độ riêng. Ví dụ hai qubit có bốn tổ hợp |00⟩, |01⟩, |10⟩, |11⟩ nên có bốn biên độ; n qubit có 2ⁿ biên độ. Các qubit có thể <b>vướng víu</b> (entangled): trạng thái chung của chúng không tách được thành trạng thái riêng của từng qubit, nên đo qubit này ảnh hưởng tới kết quả đo qubit kia.</p>
+
+    <h4>Thao tác lượng tử</h4>
+    <p>Có hai loại thao tác:</p>
+    <ul>
+      <li><b>Cổng lượng tử</b>: biến đổi trạng thái, về mặt toán là ma trận unitary (đảo ngược được). Tác giả lấy ví dụ:
+        <ul>
+          <li><b>Hadamard (H)</b>, cổng một qubit: biến |0⟩ thành chồng chập đều (|0⟩+|1⟩)/√2, và |1⟩ thành (|0⟩−|1⟩)/√2;</li>
+          <li><b>CNOT</b>, cổng hai qubit gồm một qubit điều khiển và một qubit đích: nếu qubit điều khiển là 1 thì lật qubit đích, nếu là 0 thì giữ nguyên. Chẳng hạn |10⟩ → |11⟩, |11⟩ → |10⟩, còn |00⟩ và |01⟩ không đổi.</li>
+        </ul>
+      </li>
+      <li><b>Phép đo</b>: lấy kết quả cổ điển (0 hoặc 1) ra khỏi qubit, với xác suất theo bình phương biên độ như trên. Sau khi đo, trạng thái chồng chập mất đi.</li>
+    </ul>
+
+    <h4>Mạch lượng tử</h4>
+    <p>Chương trình lượng tử được biểu diễn bằng <b>mạch</b>: mỗi qubit là một đường ngang, thời gian chạy từ trái sang phải, mỗi thao tác là một ô đặt trên đường của các qubit nó tác động. CNOT được vẽ bằng một chấm ở qubit điều khiển nối với dấu ⊕ ở qubit đích.</p>
+    <p><b>Hình 1</b> cho ví dụ cổng <b>Toffoli</b> (Toffoli đề xuất <span class="yr">1980</span>) (CNOT có hai qubit điều khiển: chỉ lật qubit đích khi cả hai điều khiển đều là 1) được phân rã thành các cổng một qubit (H, T, T†) và các CNOT.</p>
+    <p>Điểm tác giả rút ra: <b>mọi mạch lượng tử đều viết được chỉ bằng cổng một qubit cộng với CNOT</b>, và đây cũng là bộ cổng gốc của chip IBM. Vì vậy trong toàn bài, tác giả chỉ xét mạch gồm cổng một qubit và CNOT. Cổng một qubit không bị ràng buộc kết nối; chỉ có CNOT là cần hai qubit kề nhau.</p>
+<div class="hist"><div class="histh">Mốc thời gian</div><ul><li><span class="st ok">Vẫn đúng</span><div><b>2018: mọi mạch đưa được về cổng một qubit + CNOT; CNOT là cổng hai qubit gốc của IBM.</b><br><span class="now">Hiện nay (2026): Phần lý thuyết vẫn đúng. Riêng cổng gốc của IBM đã đổi: chip Eagle dùng ECR, chip Heron dùng CZ thay vì CNOT. Với bài toán ánh xạ thì khác biệt này không quan trọng, chỉ cần biết cổng hai qubit nào cũng cần hai qubit kề nhau.</span></div></li></ul></div>
+
+  </div>
+  <div class="explain">
+    <h3>Kiến thức nền về mạch</h3>
+    <div class="purpose"><b>Mục đích</b>Cho người đọc ngoài ngành lượng tử vốn từ tối thiểu, và đưa ra giả thiết dùng cho cả bài: mạch chỉ gồm cổng một qubit và CNOT.</div>
+    <div class="lbl">Giải thích</div>
+    <p>Với bài toán ánh xạ, bạn <b>không cần hiểu</b> biên độ hay vướng víu. Thuật toán chỉ nhìn mạch như một danh sách cổng, mỗi cổng chạm vào qubit nào. Phần vật lý ở đây để giải thích vì sao SWAP không làm sai kết quả: SWAP chỉ đổi chỗ trạng thái của hai qubit.</p>
+    <p>Điều cần giữ lại: chỉ có <b>CNOT</b> bị ràng buộc kết nối. Benchmark của bạn cũng đưa mạch về bộ <code>rz, sx, x, h, cx</code> trước khi route, giống giả thiết này.</p>
+    <p class="note"><b>Ví dụ nhỏ.</b> Toffoli sau phân rã có 6 CNOT trên 3 qubit, mỗi cặp qubit đều có CNOT. Trên chip đường thẳng 3 qubit (q0–q1–q2), cặp q0–q2 không kề nhau nên phải chèn SWAP. Đây đúng là kiểu bài toán của Bài 2.</p>
+  </div>
+</section>
+
+<!-- 2b -->
+<section class="row" id="p2b">
+  <div class="paper vi">
+    <div class="sec">II.B QC Hardware in the NISQ Era · Fig. 2 · bối cảnh phần cứng</div>
+    <h3>Phần cứng NISQ và ba giới hạn</h3>
+    <p>Tác giả nhắc rằng có nhiều công nghệ chế tạo qubit: qubit siêu dẫn, bẫy ion, chấm lượng tử, nguyên tử trung hòa. Bài báo lấy <b>qubit siêu dẫn</b> làm ví dụ, cụ thể là chip <b>IBM Q20 Tokyo</b> (IBM công bố chip 20 qubit <span class="yr">11/2017</span>; Hình 2), nhưng phương pháp không phụ thuộc vào công nghệ.</p>
+
+    <h4>Thông số của IBM Q20 Tokyo</h4>
+    <p>Chip có 20 qubit, xếp thành bốn hàng năm cột. Các con số dưới đây thay đổi theo thời gian (sau mỗi lần hiệu chuẩn), tác giả đưa ra giá trị trung bình lúc viết bài:</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Đại lượng</th><th class="n">Giá trị trung bình</th></tr></thead>
+      <tbody>
+        <tr><td>Thời gian sống của qubit</td><td class="n">≈ 50 µs</td></tr>
+        <tr><td>Lỗi cổng một qubit</td><td class="n">4.43 × 10⁻³</td></tr>
+        <tr><td>Lỗi CNOT</td><td class="n">3.00 × 10⁻²</td></tr>
+        <tr><td>Lỗi phép đo</td><td class="n">8.47 × 10⁻²</td></tr>
+      </tbody>
+    </table></div>
+    <p>Các qubit được nối bằng <b>cạnh hai chiều</b> (CNOT chạy được theo cả hai hướng), tạo thành một đồ thị phẳng. Ví dụ Q0 nối với Q1 và Q5, nhưng <b>không</b> nối với Q6, nên không thể chạy CNOT trực tiếp giữa Q0 và Q6.</p>
+
+    <h4>Ba giới hạn của phần cứng NISQ</h4>
+    <ol>
+      <li><b>Thời gian sống của qubit.</b> Qubit tốt nhất lúc đó <span class="yr">2018</span> giữ trạng thái khoảng 100 µs. Quá thời gian đó thông tin bị mất. Mỗi cổng tốn một khoảng thời gian, nên số cổng có thể chạy <b>nối tiếp nhau</b> bị giới hạn. Mạch càng sâu (depth lớn) thì càng dễ vượt thời gian sống.</li>
+      <li><b>Độ chính xác của thao tác.</b> Cổng một qubit lỗi cỡ 10⁻³; cổng hai qubit và phép đo lỗi cỡ 10⁻², tức kém hơn khoảng mười lần. Lỗi tích lũy theo số cổng, nên <b>càng ít cổng càng tốt</b>, nhất là cổng hai qubit.</li>
+      <li><b>Kết nối giữa các qubit.</b> Bộ ghép nối (coupler) chỉ nối một qubit với vài qubit hàng xóm. Cổng hai qubit chỉ chạy được giữa hai qubit được nối. Muốn CNOT giữa hai qubit ở xa nhau thì phải dời trạng thái lại gần trước.</li>
+    </ol>
+    <p>Ba giới hạn này kéo theo nhau: giới hạn thứ ba buộc phải thêm SWAP, mà SWAP làm tăng số cổng (giới hạn thứ hai) và tăng depth (giới hạn thứ nhất). Đó là lý do bài toán ánh xạ quan trọng.</p>
+<div class="hist"><div class="histh">Mốc thời gian</div><ul><li><span class="st old">Lỗi thời</span><div><b>2018: chip IBM Q20 Tokyo, 20 qubit, mỗi qubit nối tới 6 hàng xóm.</b><br><span class="now">Hiện nay (2026): Q20 Tokyo đã ngừng hoạt động từ khoảng 2020. IBM chuyển sang <b>heavy-hex</b> (mỗi qubit tối đa 3 hàng xóm, từ 2021) để giảm nhiễu xuyên kênh; chip Nighthawk (công bố 2025) quay lại lưới vuông 4 hàng xóm.</span></div></li><li><span class="st old">Lỗi thời</span><div><b>2018: thời gian sống ≈ 50 µs (Q20), tốt nhất ≈ 100 µs.</b><br><span class="now">Hiện nay (2026): Qubit siêu dẫn tốt hiện nay đạt vài trăm µs. Con số đã cải thiện nhiều lần.</span></div></li><li><span class="st old">Lỗi thời</span><div><b>2018: lỗi CNOT ≈ 3 × 10⁻², lỗi đo ≈ 8 × 10⁻².</b><br><span class="now">Hiện nay (2026): Chip tốt hiện nay có lỗi cổng hai qubit cỡ 10⁻³ (khoảng 0,1–0,5%), tốt hơn khoảng 10 lần. Phép tính “mỗi SWAP chỉ đúng 91%” ở cột phải là theo số liệu 2018.</span></div></li><li><span class="st ok">Vẫn đúng</span><div><b>2018: ba giới hạn (thời gian sống, lỗi cổng, kết nối hạn chế).</b><br><span class="now">Hiện nay (2026): Cả ba vẫn còn, chỉ nhẹ hơn. Kết nối hạn chế vẫn là lý do phải chèn SWAP.</span></div></li></ul></div>
+
+  </div>
+  <div class="explain">
+    <h3>Ba giới hạn phần cứng</h3>
+    <div class="purpose"><b>Mục đích</b>Biện minh cho các mục tiêu ở III.B: vì sao phải giảm số cổng, giảm depth và chèn SWAP.</div>
+    <div class="lbl">Giải thích</div>
+    <p>Ba giới hạn ứng với ba mục tiêu:</p>
+    <ul>
+      <li>thời gian sống ngắn → cần <b>depth thấp</b>;</li>
+      <li>cổng có lỗi → cần <b>ít cổng</b>;</li>
+      <li>kết nối hạn chế → phải <b>chèn SWAP</b>.</li>
+    </ul>
+    <p><b>Tính nhanh:</b> CNOT lỗi 3%, gấp khoảng 7 lần cổng một qubit. Một SWAP = 3 CNOT, nên xác suất SWAP chạy đúng chỉ khoảng 0.97³ ≈ 91%. Thêm 10 SWAP thì xác suất cả mạch không lỗi đã giảm còn khoảng 0.91¹⁰ ≈ 39% so với trước. Vì vậy bớt từng SWAP cũng đáng.</p>
+    <p class="note"><b>So với benchmark của bạn.</b> Bạn dùng heavy-hex (mỗi qubit tối đa 3 hàng xóm), thưa hơn Q20 Tokyo (có qubit tới 6 hàng xóm). Chip thưa hơn thì cần nhiều SWAP hơn, nên con số trong bài báo không so trực tiếp với kết quả của bạn được.</p>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="row" id="p3">
+  <div class="paper vi">
+<div class="sec">III.A Problem in Qubit Mapping · Bài toán ánh xạ qubit</div>
+<h3>Vì sao không tránh được SWAP</h3>
+<h4>Ví dụ mở đầu (Hình 3)</h4>
+<p>Tác giả lấy một chip 4 qubit nối thành vòng (mỗi qubit nối với hai qubit bên cạnh) và một mạch có 6 cổng CNOT giữa các cặp qubit khác nhau. Dù đặt các qubit logic theo cách nào, luôn có ít nhất một CNOT rơi vào hai qubit vật lý <b>không kề nhau</b>. Nghĩa là không có ánh xạ ban đầu nào thỏa mãn được tất cả các cổng.</p>
+<p>Giải pháp là chèn <b>một SWAP</b> giữa chừng. Mạch chạy được, nhưng phải trả giá: SWAP tốn 3 CNOT, nên số cổng tăng từ 6 lên 9, và depth tăng từ 5 lên 8.</p>
+<p>Tác giả phát biểu bài toán: với một mạch và một chip cho trước, tìm <b>ánh xạ ban đầu</b> và <b>các lần chuyển ánh xạ ở giữa (intermediate mapping transition)</b>, thực hiện bằng cách chèn SWAP, sao cho mọi cổng đều chạy được và chi phí thêm vào là nhỏ nhất. Bài toán này đã được chứng minh là <b>NP-complete</b> (Siraichi và cộng sự, <span class="yr">2/2018</span>).</p>
+<h4>Ánh xạ bằng SWAP (SWAP qubit mapping)</h4>
+<p>Cổng <b>SWAP</b> hoán đổi trạng thái của hai qubit, và được tạo từ 3 CNOT liên tiếp (Hình 3a). Dùng một chuỗi SWAP, ta có thể dời trạng thái của một qubit logic đi bất kỳ đâu trên chip, tới cạnh qubit mà nó cần tương tác, rồi chạy CNOT. Trong Hình 3d, chỉ cần một SWAP giữa q1 và q2 là toàn bộ phần còn lại của mạch chạy được.</p>
+<h4>Các phương pháp khác</h4>
+<p>Một số công trình trước dùng thêm các phép biến đổi khác, gọi là <b>"Reverse"</b> (đảo chiều CNOT) và <b>"Bridge"</b> (bắc cầu qua một qubit trung gian). Các phép này được thiết kế cho chip IBM 5 qubit (QX2, QX4) và 16 qubit (QX3, QX5), đều ra mắt <span class="yr">2017</span>, nơi CNOT trên một cặp qubit chỉ chạy được theo <b>một chiều</b>. Trên chip 20 qubit mà bài báo dùng, CNOT chạy được cả hai chiều, nên tác giả chỉ xét việc chèn SWAP.</p>
+<div class="hist"><div class="histh">Mốc thời gian</div><ul><li><span class="st old">Lỗi thời</span><div><b>2017–2018: chip IBM 5 và 16 qubit (QX2, QX3…) chỉ cho CNOT chạy một chiều, nên cần phép “Reverse”.</b><br><span class="now">Hiện nay (2026): Các chip đó đã ngừng dùng. Chip hiện nay coi kết nối là hai chiều (hoặc trình biên dịch tự xử lý chiều), nên việc chỉ xét SWAP như bài báo là phù hợp.</span></div></li><li><span class="st ok">Vẫn đúng</span><div><b>2018: SWAP = 3 CNOT.</b><br><span class="now">Hiện nay (2026): Vẫn đúng.</span></div></li></ul></div>
+<div class="upd"><div class="histh">Lý thuyết trong bài: còn đúng không?</div><ul><li><span class="st ok">Còn đúng</span><div><b>Bài báo:</b> bài toán ánh xạ là NP-complete.<br><span class="now"><b>Nghiên cứu sau này:</b> Vẫn đúng; đây là kết quả toán học.</span></div></li><li><span class="st new">Đã có cách mới hơn</span><div><b>Bài báo:</b> chỉ dùng SWAP để di chuyển qubit; mỗi SWAP tốn đúng 3 CNOT.<br><span class="now"><b>Nghiên cứu sau này:</b> SWAP không phải lúc nào cũng tốn 3 cổng: nếu SWAP đứng cạnh một CNOT trên cùng cặp qubit, có thể gộp còn ít cổng hơn. NASSC (Liu, Bello, Zhou, HPCA 2022) chọn SWAP có tính tới việc gộp này. Itoko và cộng sự (2020) dùng thêm việc đổi thứ tự các cổng giao hoán (commutation) và cổng bridge.</span></div></li><li><span class="st rev">Cần xem lại</span><div><b>Bài báo:</b> giả thiết chip có kết nối cố định, phải chèn SWAP.<br><span class="now"><b>Nghiên cứu sau này:</b> Đúng với chip siêu dẫn. Nhưng chip bẫy ion (ví dụ Quantinuum) cho mọi cặp qubit tương tác trực tiếp, không cần SWAP; chip nguyên tử trung hòa dời được nguyên tử đi chỗ khác (Bluvstein và cộng sự, Nature 2022), nên bài toán ánh xạ trên các loại chip này khác hẳn.</span></div></li></ul></div>
+
+
+  </div>
+  <div class="explain">
+    <h3>Bài toán có hai phần</h3>
+    <div class="purpose"><b>Mục đích</b>Định nghĩa bài toán chính xác, cho thấy SWAP là không tránh được, và thu hẹp phạm vi: chỉ xét chèn SWAP.</div>
+    <div class="lbl">Giải thích</div>
+    <ol>
+      <li><b>Layout ban đầu</b>: qubit logic nào ngồi ở qubit vật lý nào.</li>
+      <li><b>Chuyển layout dọc theo mạch</b> bằng cách chèn SWAP.</li>
+    </ol>
+    <p>Đó chính là lý do pass tên là Sabre<b>Layout</b> nhưng làm cả routing.</p>
+    <ul>
+      <li><b>NP-complete</b> nghĩa là với mạch lớn thì không tìm được lời giải tối ưu trong thời gian hợp lý. Vì vậy phải dùng heuristic, và kết quả chỉ là <b>xấp xỉ, có yếu tố ngẫu nhiên</b>. Đây là gốc rễ của Bài 1.</li>
+      <li>1 SWAP = 3 CNOT, nên benchmark tính <code>cx = CX + 3 × SWAP</code>.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="row minor" id="p4">
+  <div class="paper vi">
+<div class="sec">III.B Objectives and Metrics · Mục tiêu và chỉ số đo</div>
+<h3>Một thuật toán ánh xạ tốt cần gì</h3>
+<p>Trước khi đưa ra thuật toán, tác giả đặt bốn mục tiêu thiết kế:</p>
+<ol>
+  <li><b>Linh hoạt (flexibility)</b>: dùng được cho chip có kết nối đối xứng bất kỳ và cho nhiều loại mạch khác nhau, không chỉ cho một chip cụ thể.</li>
+  <li><b>Độ chính xác (fidelity)</b>: thêm càng ít cổng càng tốt, nhất là cổng hai qubit, vì mỗi cổng thêm vào là thêm một cơ hội gây lỗi.</li>
+  <li><b>Song song (parallelism)</b>: kiểm soát được depth, vì mạch càng sâu thì càng dễ vượt thời gian sống của qubit.</li>
+  <li><b>Mở rộng được (scalability)</b>: thời gian chạy và bộ nhớ không bùng nổ khi chip và mạch lớn lên.</li>
+</ol>
+<p>Để đo, tác giả dùng hai chỉ số trên mạch đầu ra: <b>tổng số cổng</b> và <b>depth</b>.</p>
+  </div>
+  <div class="explain">
+    <h3>Mục tiêu và chỉ số <span class="tag">phụ</span></h3>
+    <div class="purpose"><b>Mục đích</b>Đặt tiêu chí đánh giá <i>trước</i> khi đưa ra lời giải, để phần V đo đúng những gì đã hứa.</div>
+    <div class="lbl">Giải thích</div>
+    <p>Hai chỉ số của bài báo là số cổng và depth. Benchmark của bạn đo <code>swaps</code>, <code>cx</code> và <code>depth</code>, cùng tinh thần đó.</p>
+  </div>
+</section>
+
+<!-- 4b -->
+<section class="row minor" id="p4b">
+  <div class="paper vi">
+<div class="sec">IV. Finding Initial Mapping and SWAPs · Bảng I</div>
+<h3>Lộ trình của mục IV và bảng ký hiệu</h3>
+<p>Mục IV trình bày thuật toán theo bốn phần: tiền xử lý (<b>preprocessing</b>, IV.A), vòng lặp tìm SWAP (IV.B), các quyết định thiết kế chính kèm ví dụ (IV.C), và hàm chi phí (<b>cost function</b>, IV.D). Bảng I liệt kê các ký hiệu dùng xuyên suốt:</p>
+<div class="tablewrap"><table>
+  <thead><tr><th>Ký hiệu</th><th>Ý nghĩa</th></tr></thead>
+  <tbody>
+    <tr><td><i>n</i>, <i>q</i><sub>1..n</sub></td><td>số qubit logic; các qubit logic (logical qubits)</td></tr>
+    <tr><td><i>g</i>, <i>d</i></td><td>số cổng; độ sâu mạch (depth)</td></tr>
+    <tr><td><i>N</i>, <i>Q</i><sub>1..N</sub></td><td>số qubit vật lý; các qubit vật lý (physical qubits)</td></tr>
+    <tr><td><i>G</i>(<i>V</i>, <i>E</i>)</td><td>đồ thị kết nối của chip (coupling graph)</td></tr>
+    <tr><td><i>D</i>[ ][ ]</td><td>ma trận khoảng cách giữa các qubit vật lý (distance matrix)</td></tr>
+    <tr><td>&pi;( ), &pi;<sup>−1</sup>( )</td><td>ánh xạ logic → vật lý (mapping) và ánh xạ ngược</td></tr>
+    <tr><td><i>F</i></td><td>lớp phía trước (front layer, IV.A)</td></tr>
+    <tr><td><i>E</i></td><td>tập mở rộng (extended set, IV.D); trùng chữ với tập cạnh của đồ thị</td></tr>
+  </tbody>
+</table></div>
+  </div>
+  <div class="explain">
+    <h3>Bảng ký hiệu <span class="tag">phụ</span></h3>
+    <div class="purpose"><b>Mục đích</b>Thống nhất ký hiệu cho các công thức và thuật toán phía sau.</div>
+    <div class="lbl">Giải thích</div>
+    <p>π là "layout" trong Qiskit, còn π<sup>−1</sup> là bảng <code>phys_to_virt</code> bạn dùng ở Bài 2. Lưu ý chữ <i>E</i> bị dùng cho hai thứ khác nhau: tập cạnh của chip và extended set.</p>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="row" id="p5">
+  <div class="paper vi">
+<div class="sec">IV.A Preprocessing · Tiền xử lý</div>
+<h3>Ma trận khoảng cách, DAG và front layer</h3>
+<p>Trước khi tìm SWAP, thuật toán chuẩn bị ba thứ, cộng với một ánh xạ xuất phát:</p>
+<h4>Ma trận khoảng cách (distance matrix) D</h4>
+<p>D[i][j] là độ dài đường đi ngắn nhất từ qubit vật lý Q<sub>i</sub> tới Q<sub>j</sub> trên đồ thị kết nối, mỗi cạnh tính là 1. Tác giả tính bằng thuật toán <b>Floyd–Warshall</b> (<span class="yr">1962</span>), chi phí O(N³), chỉ làm một lần cho mỗi chip.</p>
+<h4>Đồ thị phụ thuộc (DAG)</h4>
+<p>Mạch được chuyển thành một đồ thị có hướng không chu trình (<b>directed acyclic graph</b>): mỗi đỉnh là một cổng hai qubit, có cạnh từ cổng A tới cổng B nếu B phải chạy sau A vì cùng dùng một qubit. <b>Cổng một qubit bị bỏ qua</b>, vì chúng không bị ràng buộc kết nối. Dựng DAG tốn O(g). Hình 4 minh họa cách dựng.</p>
+<h4>Lớp phía trước (front layer) F</h4>
+<p>F là tập các cổng <b>không còn cổng nào phải chạy trước nó</b> (trong DAG, không có cạnh đi vào từ cổng chưa chạy). Đây là các cổng "đang chờ đến lượt". Ban đầu, F gồm các cổng đầu tiên trên mỗi qubit.</p>
+<h4>Ánh xạ ban đầu</h4>
+<p>Quá trình tìm kiếm bắt đầu từ một <b>ánh xạ ngẫu nhiên (random initial mapping)</b>. Ánh xạ này sẽ được cải thiện về sau bằng duyệt ngược (IV.C.2).</p>
+  </div>
+  <div class="explain">
+    <h3>Ba cấu trúc dữ liệu nền tảng</h3>
+    <div class="purpose"><b>Mục đích</b>Chuẩn bị dữ liệu cho vòng tìm kiếm, và cho thấy chi phí chuẩn bị chỉ là đa thức.</div>
+    <div class="lbl">Giải thích</div>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Bài báo</th><th>Trong code Qiskit</th></tr></thead>
+      <tbody>
+        <tr><td>Ma trận khoảng cách D</td><td><code>problem.target.distance</code> (bước 10–11)</td></tr>
+        <tr><td>DAG chỉ có cổng 2 qubit</td><td><code>only_interactions()</code> (bước 7)</td></tr>
+        <tr><td>Front layer F</td><td><code>self.layers.front()</code> (bước 9–10)</td></tr>
+        <tr><td>Layout ban đầu ngẫu nhiên</td><td><code>shuffle</code> trong <code>layout_trial</code> (bước 6)</td></tr>
+      </tbody>
+    </table></div>
+    <p>D[i][j] cũng là số SWAP tối thiểu để kéo hai qubit ở Qᵢ và Qⱼ lại cạnh nhau, cộng thêm 1. Vì vậy "tổng khoảng cách" là thước đo tự nhiên của việc "còn phải SWAP bao nhiêu".</p>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="row" id="p6">
+  <div class="paper vi">
+<div class="sec">IV.B SWAP-Based Heuristic Search · Thuật toán 1</div>
+<h3>Vòng lặp tìm SWAP</h3>
+<p>Thuật toán đi qua mạch theo front layer F. Mỗi vòng lặp làm như sau:</p>
+<ol>
+  <li>Xem trong F có cổng nào <b>chạy được ngay (executable)</b> với ánh xạ hiện tại không, tức hai qubit của cổng đang nằm ở hai qubit vật lý kề nhau.</li>
+  <li>Nếu có: chạy các cổng đó, xóa chúng khỏi F, rồi đưa vào F những cổng kế tiếp (successor) mà mọi cổng đứng trước đã chạy xong. Quay lại bước 1.</li>
+  <li>Nếu không có cổng nào chạy được: lập danh sách <b>SWAP ứng viên (candidate SWAPs)</b>, chỉ gồm SWAP trên các cạnh chạm vào ít nhất một qubit đang được cổng trong F dùng.</li>
+  <li>Với mỗi SWAP ứng viên, thử áp dụng nó vào ánh xạ, rồi tính điểm bằng hàm heuristic <i>H</i> (mục IV.D).</li>
+  <li>Áp dụng SWAP có <b>điểm thấp nhất</b>, rồi quay lại bước 1.</li>
+</ol>
+<p>Vòng lặp dừng khi F rỗng, tức mọi cổng đã chạy.</p>
+<div class="algo"><span class="h">Thuật toán 1</span> <span class="c">(viết lại theo các bước trên)</span>
+<span class="c">đầu vào: F, π, D, DAG, đồ thị kết nối G</span>
+while F không rỗng:
+    exec ← các cổng trong F chạy được với π
+    if exec không rỗng:
+        xóa exec khỏi F
+        thêm vào F các cổng kế tiếp đã đủ điều kiện
+        continue
+    candidates ← SWAP trên các cạnh chạm qubit của F
+    for s in candidates:
+        π' ← π sau khi áp dụng s
+        score[s] ← H(F, DAG, π', D, s)
+    áp dụng SWAP có score nhỏ nhất vào π</div>
+<p>Ý tác giả nhấn mạnh: chỉ tìm các SWAP liên quan tới qubit trong F, không xét SWAP ở chỗ khác trên chip.</p>
+<div class="upd"><div class="histh">Lý thuyết trong bài: còn đúng không?</div><ul><li><span class="st new">Đã có cách mới hơn</span><div><b>Bài báo:</b> thuật toán không nói khi điểm bằng nhau thì chọn SWAP nào, và không xử lý trường hợp chèn SWAP mãi mà không chạy được cổng nào.<br><span class="now"><b>Nghiên cứu sau này:</b> LightSABRE (Zou và cộng sự, 2024, đang dùng trong Qiskit) bổ sung: chọn ngẫu nhiên khi hòa điểm, và “van xả” (release valve): sau một số SWAP mà không tiến triển thì đi thẳng theo đường ngắn nhất.</span></div></li></ul></div>
+
+  </div>
+  <div class="explain">
+    <h3>Vòng lặp chính, đối chiếu với Qiskit</h3>
+    <div class="purpose"><b>Mục đích</b>Đưa ra thuật toán cụ thể, đủ để người khác cài đặt lại.</div>
+    <div class="lbl">Giải thích</div>
+    <p>Mỗi vòng: chạy hết các cổng đã đứng cạnh nhau. Nếu không còn cổng nào chạy được thì chấm điểm mọi SWAP ứng viên, rồi áp dụng SWAP có điểm thấp nhất. Trong Qiskit, đây là <code>swap_map_trial</code> (<code>route.rs</code> dòng 1043–1088, bước 9).</p>
+    <p class="crit"><b>Hai chỗ bài báo không nói, Qiskit phải tự quyết.</b></p>
+    <ul>
+      <li><b>Hòa điểm:</b> bài báo không nói chọn SWAP nào. Qiskit <b>bốc ngẫu nhiên</b> trong số các SWAP hòa (dòng 962). Đây là nguồn khác biệt giữa các <code>swap_trials</code>.</li>
+      <li><b>Kẹt:</b> bài báo không giới hạn số SWAP liên tiếp. LightSABRE thêm <code>attempt_limit = 10n</code> và một lối thoát đi theo đường ngắn nhất.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="row" id="p7">
+  <div class="paper vi">
+<div class="sec">IV.C.1 SWAP-Based Search Scheme · Tìm kiếm dựa trên SWAP</div>
+<h3>Tìm SWAP chứ không tìm cả ánh xạ</h3>
+<h4>So sánh độ phức tạp</h4>
+<p>Thuật toán dựa trên A* (thuật toán tìm kiếm có từ <span class="yr">1968</span>) của Zulehner và cộng sự (lên arXiv <span class="yr">12/2017</span>, đăng IEEE TCAD <span class="yr">2019</span>) (bài báo gọi là <b>BKA</b>, best known algorithm) tìm trên <b>toàn bộ các ánh xạ</b> có thể ở mỗi bước. Số ánh xạ tăng theo hàm mũ của N, nên thời gian và bộ nhớ cũng tăng theo hàm mũ.</p>
+<p>SABRE thì chỉ xét SWAP quanh front layer:</p>
+<ul>
+  <li>số SWAP ứng viên ở mỗi bước là O(N);</li>
+  <li>chấm điểm mỗi ứng viên tốn O(N);</li>
+  <li>để một cổng hai qubit chạy được, số bước SWAP cần nhiều nhất bằng <b>đường kính (diameter)</b> của đồ thị, khoảng √N với chip dạng lưới 2D.</li>
+</ul>
+<p>Nhân lại: mỗi cổng hai qubit tốn O(N<sup>2.5</sup>), cả mạch tốn O(N<sup>2.5</sup>·g). Đây là độ phức tạp <b>đa thức</b>, thay vì hàm mũ.</p>
+<h4>Ví dụ (Hình 6)</h4>
+<p>Trên một chip 9 qubit, hai CNOT đầu tiên nằm trong front layer nhưng cả hai đều đặt trên cặp qubit không kề nhau. Một CNOT thứ ba phụ thuộc vào CNOT thứ nhất qua qubit q7.</p>
+<p>Các qubit không thuộc front layer (q2, q4, q5, q6, q9) có <b>độ ưu tiên thấp</b>: hoán đổi chỉ giữa chúng với nhau không giúp được cổng nào đang chờ. Vì vậy SWAP ứng viên phải chạm vào ít nhất một qubit của front layer.</p>
+<p>Hàm chi phí chọn một SWAP làm cho <b>cả hai</b> CNOT ở front layer chạy được cùng lúc, đồng thời kéo q2 và q7 (hai qubit của CNOT kế tiếp) lại gần nhau hơn. Các cổng ở quá xa phía sau front layer bị bỏ qua, vì tới lúc chúng chạy thì ánh xạ đã thay đổi nhiều.</p>
+<div class="hist"><div class="histh">Mốc thời gian</div><ul><li><span class="st part">Đã thay đổi</span><div><b>2018: BKA (A*, Zulehner và cộng sự) là thuật toán tốt nhất, chi phí tăng theo hàm mũ.</b><br><span class="now">Hiện nay (2026): BKA giờ chủ yếu chỉ còn được nhắc như mốc lịch sử. Lập luận “tìm SWAP thay vì tìm cả ánh xạ” thì vẫn là nền tảng của SABRE trong Qiskit.</span></div></li></ul></div>
+<div class="upd"><div class="histh">Lý thuyết trong bài: còn đúng không?</div><ul><li><span class="st rev">Cần xem lại</span><div><b>Bài báo:</b> tìm kiếm cục bộ, tham lam nhưng cho kết quả tốt hơn thuật toán tốt nhất đã biết.<br><span class="now"><b>Nghiên cứu sau này:</b> Tan &amp; Cong (IEEE Trans. Computers 2021) tạo bộ mạch QUEKO có biết trước lời giải tối ưu, và thấy các công cụ heuristic, kể cả SABRE, có thể cho mạch sâu hơn mức tối ưu <b>nhiều lần</b>. Nghĩa là “tốt hơn BKA” không có nghĩa là “gần tối ưu”: vẫn còn nhiều chỗ để cải thiện.</span></div></li></ul></div>
+
+
+  </div>
+  <div class="explain">
+    <h3>Đánh đổi: nhanh nhưng tham lam</h3>
+    <div class="purpose"><b>Mục đích</b>Trả lời điểm yếu "chậm" nêu ở ¶4 phần giới thiệu, bằng lập luận độ phức tạp so với BKA.</div>
+    <div class="lbl">Giải thích</div>
+    <p>Mỗi bước SABRE chỉ nhìn <b>cục bộ</b> và chọn SWAP tốt nhất ngay lúc đó. Nhờ vậy nó chạy được cho chip hàng trăm qubit, trong khi cách tìm kiếm toàn bộ (BKA) cạn bộ nhớ từ 16 qubit.</p>
+    <p>Cái giá là <b>không đảm bảo tối ưu</b>, và kết quả phụ thuộc vào điểm xuất phát. Vì vậy Qiskit chạy nhiều <code>layout_trials</code> × <code>swap_trials</code> rồi giữ lần tốt nhất, và benchmark phải đo nhiều seed.</p>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="row" id="p8">
+  <div class="paper vi">
+<div class="sec">IV.C.2 Reverse Traversal for Initial Mapping · Duyệt ngược để chọn ánh xạ ban đầu</div>
+<h3>Dùng mạch đảo ngược để chọn điểm xuất phát</h3>
+<p>Ý tưởng dựa trên một tính chất: <b>mạch lượng tử đảo ngược được (reversible)</b>. Mạch đảo ngược có đúng các cổng hai qubit như mạch gốc, chỉ theo thứ tự ngược lại. Nên một ánh xạ hợp với <b>cuối</b> mạch đảo ngược cũng hợp với <b>đầu</b> mạch gốc.</p>
+<p>Quy trình (Hình 5):</p>
+<ol>
+  <li>Bắt đầu từ một ánh xạ ngẫu nhiên, chạy thuật toán tìm SWAP trên mạch gốc (<b>lượt xuôi, forward</b>). Kết thúc ta có một ánh xạ cuối.</li>
+  <li>Lấy ánh xạ cuối đó làm điểm xuất phát, chạy thuật toán trên <b>mạch đảo ngược</b> (<b>lượt ngược, backward</b>). Kết thúc ta có một ánh xạ mới.</li>
+  <li>Ánh xạ mới này trở thành <b>ánh xạ ban đầu</b> cho mạch gốc.</li>
+</ol>
+<p>Tác giả giải thích vì sao cách này hiệu quả: các cổng ở <b>gần đầu mạch</b> ảnh hưởng nhiều nhất tới việc chọn ánh xạ ban đầu. Khi duyệt ngược, những cổng đó nằm ở cuối, nên ánh xạ cuối của lượt ngược được "nắn" theo chính các cổng đó.</p>
+<p>Trong phần đánh giá, tác giả dùng <b>3 lượt</b> (xuôi, ngược, xuôi), và thử <b>5 ánh xạ ngẫu nhiên</b> khác nhau cho mỗi mạch, giữ kết quả tốt nhất trong 5.</p>
+<div class="hist"><div class="histh">Mốc thời gian</div><ul><li><span class="st ok">Vẫn đúng</span><div><b>2018: duyệt ngược (xuôi–ngược) để chọn ánh xạ ban đầu.</b><br><span class="now">Hiện nay (2026): Vẫn dùng trong Qiskit (SabreLayout), chỉ khác số lượt và số lần thử, và có thêm vài ánh xạ dựng sẵn làm điểm xuất phát.</span></div></li></ul></div>
+<div class="upd"><div class="histh">Lý thuyết trong bài: còn đúng không?</div><ul><li><span class="st ok">Còn đúng</span><div><b>Bài báo:</b> duyệt ngược cho ánh xạ ban đầu tốt.<br><span class="now"><b>Nghiên cứu sau này:</b> Vẫn được dùng. LightSABRE chạy nhiều lần thử hơn và thêm một số ánh xạ dựng sẵn (dense, trivial…) làm điểm xuất phát. Bài báo không có thí nghiệm tách riêng hiệu quả của duyệt ngược; câu hỏi này vẫn đáng đo.</span></div></li></ul></div>
+
+
+  </div>
+  <div class="explain">
+    <h3>Ý tưởng hay nhất của bài báo</h3>
+    <div class="purpose"><b>Mục đích</b>Trả lời điểm yếu "layout ban đầu kém" nêu ở ¶4 phần giới thiệu.</div>
+    <div class="lbl">Giải thích</div>
+    <p>Sau khi route mạch <b>ngược</b>, các qubit kết thúc ở những chỗ thuận lợi cho <b>các cổng đầu tiên</b> của mạch xuôi. Lấy đó làm layout đầu thì mạch xuôi khởi đầu tốt hơn.</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th></th><th>Bài báo</th><th>Qiskit hôm nay</th></tr></thead>
+      <tbody>
+        <tr><td>Số lượt</td><td>3 lượt: xuôi, ngược, xuôi</td><td><code>max_iterations</code> × (xuôi + ngược), rồi route thật</td></tr>
+        <tr><td>Số điểm xuất phát</td><td>5 ngẫu nhiên, giữ tốt nhất</td><td><code>layout_trials</code> ngẫu nhiên + 3 layout heuristic</td></tr>
+        <tr><td>Code</td><td></td><td><code>layout.rs</code> 389–397 (bước 7)</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<!-- 9 -->
+<section class="row" id="p9">
+  <div class="paper vi">
+<div class="sec">IV.C.3 Trade-off between Depth and Number of Gates · Đánh đổi giữa depth và số cổng</div>
+<h3>Ít SWAP hơn hay mạch nông hơn</h3>
+<p>Tác giả chỉ ra rằng hai mục tiêu "ít cổng" và "depth thấp" có thể mâu thuẫn, qua một ví dụ nhỏ (Hình 7):</p>
+<ul>
+  <li><b>Cách ưu tiên depth</b>: dùng 4 SWAP, nhưng các SWAP <b>không chung qubit (non-overlapping)</b> nên chạy song song được, mạch nông.</li>
+  <li><b>Cách ưu tiên số cổng</b>: chỉ dùng 3 SWAP, nhưng các SWAP chung qubit nên phải chạy <b>nối tiếp nhau</b>, mạch sâu hơn.</li>
+</ul>
+<p>Để có thể điều khiển giữa hai hướng này, tác giả thêm <b>hệ số decay</b>: qubit nào vừa tham gia một SWAP thì bị phạt nhẹ trong điểm của các SWAP tiếp theo. Nhờ vậy thuật toán có xu hướng chọn các SWAP <b>không chồng lên nhau</b>, chạy song song được, giảm depth.</p>
+  </div>
+  <div class="explain">
+    <h3>Decay để làm gì, và benchmark của bạn đã thấy điều đó</h3>
+    <div class="purpose"><b>Mục đích</b>Trả lời điểm yếu "không điều chỉnh được giữa depth và số cổng" nêu ở ¶4 phần giới thiệu.</div>
+    <div class="lbl">Giải thích</div>
+    <p>Ít SWAP chưa chắc đã tốt. Nếu các SWAP nối đuôi nhau thì mạch sâu hơn, chạy lâu hơn và bị nhiễu nhiều hơn. Decay "phạt" qubit vừa bị SWAP để lần sau thuật toán chọn qubit khác, nên các SWAP chạy song song được.</p>
+    <p class="note"><b>Tái hiện được bằng <code>bench_variants.py</code>:</b> bỏ decay thì số SWAP gần như không đổi (+0.6%, chưa phân định), nhưng depth <b>tăng 5.2%</b>. Kết quả này khớp đúng với mục đích bài báo nêu. Lưu ý: con số depth mới là geomean, chưa có khoảng tin cậy.</p>
+  </div>
+</section>
+
+<!-- 10 -->
+<section class="row" id="p10">
+  <div class="paper vi">
+<div class="sec">IV.D.1 Nearest Neighbor Cost Function · Hàm chi phí láng giềng gần nhất</div>
+<h3>Hàm heuristic cơ bản</h3>
+<p>Hàm heuristic được xây từ <b>hàm chi phí láng giềng gần nhất (Nearest Neighbor Cost, NNC)</b>: chi phí của một cổng hai qubit là khoảng cách giữa hai qubit vật lý đang chứa hai qubit logic của nó.</p>
+<p>Hàm cơ bản <i>H</i><sub>basic</sub> cộng chi phí đó cho mọi cổng trong front layer:</p>
+<div class="eq"><span class="no">(1)</span><i>H</i><sub>basic</sub> = &sum;<sub><i>gate</i> &isin; <i>F</i></sub> <i>D</i>[ &pi;(<i>gate</i>.q<sub>1</sub>) ][ &pi;(<i>gate</i>.q<sub>2</sub>) ]</div>
+<p>Cách dùng: với mỗi SWAP ứng viên, cập nhật ánh xạ π theo SWAP đó trước, rồi mới tính <i>H</i><sub>basic</sub>. SWAP nào cho tổng nhỏ nhất thì được chọn.</p>
+<p>Lẽ ra số SWAP cần cho một cổng là khoảng cách trừ 1. Tác giả bỏ phần "−1" này đi vì nó là hằng số như nhau cho mọi SWAP ứng viên, không làm thay đổi SWAP nào thắng.</p>
+  </div>
+  <div class="explain">
+    <h3>Tổng khoảng cách các cổng đang chờ</h3>
+    <div class="purpose"><b>Mục đích</b>Xây hàm chi phí từ dạng đơn giản nhất, để công thức (2) thấy rõ mỗi thành phần thêm vào giải quyết vấn đề gì.</div>
+    <div class="lbl">Giải thích</div>
+    <p>Thử áp dụng một SWAP, rồi cộng khoảng cách giữa hai qubit của mỗi cổng trong front layer. Tổng càng nhỏ thì các cổng đang chờ càng gần được chạy.</p>
+    <p><b>Điểm yếu:</b> công thức chỉ nhìn F. Một SWAP có thể giúp cổng trước mắt nhưng kéo hỏng những cổng ngay phía sau. Vì vậy cần công thức (2).</p>
+    <p>Trong Qiskit: <code>with_basic(1.0, SetScaling.Constant)</code>, và phần chênh lệch được tính bằng <code>layer.score</code> (bước 11).</p>
+  </div>
+</section>
+
+<!-- 11 -->
+<section class="row" id="p11">
+  <div class="paper vi">
+<div class="sec">IV.D.2 Look-Ahead Ability and Parallelism · Khả năng nhìn trước và song song</div>
+<h3>Hàm heuristic đầy đủ: nhìn trước và decay</h3>
+<p>Hàm cơ bản chỉ nhìn front layer, nên có thể chọn một SWAP giúp cổng trước mắt nhưng làm hại các cổng ngay sau. Tác giả bổ sung hai thành phần.</p>
+<h4>Nhìn trước (look-ahead)</h4>
+<p>Thêm một <b>tập mở rộng (extended set) E</b>: các cổng kế tiếp gần nhất của front layer trong DAG. Chi phí của E được cộng vào, nhân với trọng số <b>W</b> nhỏ hơn 1, để các cổng phía sau có ảnh hưởng nhưng <b>ít hơn</b> các cổng đang chờ. Mỗi phần được <b>chia cho số cổng</b> (|F| và |E|) để hai phần cùng thang đo.</p>
+<h4>Decay (song song)</h4>
+<p>Mỗi qubit có một hệ số decay. Khi qubit vừa tham gia một SWAP, hệ số của nó tăng thêm δ. Điểm của một SWAP được nhân với hệ số lớn hơn trong hai qubit của SWAP đó, nên SWAP dùng lại qubit vừa bị hoán đổi sẽ bị điểm cao hơn (kém hơn).</p>
+<div class="eq"><span class="no">(2)</span><i>H</i> = max( decay(<i>s</i>.q<sub>1</sub>), decay(<i>s</i>.q<sub>2</sub>) ) &middot; { <sup>1</sup>&frasl;<sub>|<i>F</i>|</sub> &sum;<sub><i>gate</i>&isin;<i>F</i></sub> <i>D</i>[&pi;(q<sub>1</sub>)][&pi;(q<sub>2</sub>)] + <i>W</i> &middot; <sup>1</sup>&frasl;<sub>|<i>E</i>|</sub> &sum;<sub><i>gate</i>&isin;<i>E</i></sub> <i>D</i>[&pi;(q<sub>1</sub>)][&pi;(q<sub>2</sub>)] }</div>
+<h4>Tham số dùng trong thí nghiệm</h4>
+<ul>
+  <li><b>|E| = 20</b> cổng (bằng số qubit vật lý của chip Q20);</li>
+  <li><b>W = 0.5</b> (điều kiện 0 ≤ W &lt; 1), để giảm ảnh hưởng của phần nhìn trước so với phần front layer;</li>
+  <li><b>decay(q) = 1 + δ</b> sau khi q tham gia SWAP, δ bắt đầu từ 0.001; hệ số được <b>đặt lại (reset)</b> sau mỗi 5 bước tìm kiếm, hoặc khi có một CNOT được chạy.</li>
+</ul>
+<div class="hist"><div class="histh">Mốc thời gian</div><ul><li><span class="st part">Đã thay đổi</span><div><b>2018: tham số |E| = 20, W = 0.5, chuẩn hóa theo |F| và |E|.</b><br><span class="now">Hiện nay (2026): Qiskit hiện nay đã đổi: nhìn trước theo một lớp cổng, W = 0.5/n, không chia theo số cổng (xem bảng ở cột phải). Công thức gốc không còn là cấu hình mặc định.</span></div></li></ul></div>
+<div class="upd"><div class="histh">Lý thuyết trong bài: còn đúng không?</div><ul><li><span class="st new">Đã có cách mới hơn</span><div><b>Bài báo:</b> nhìn trước một tập cố định |E| = 20 cổng, trọng số W cố định.<br><span class="now"><b>Nghiên cứu sau này:</b> Zhu, Guan, Cheng (IEEE TCAD 2020) đề xuất nhìn trước <b>động</b> (dynamic look-ahead), thay đổi theo tình huống. Qiskit hiện nay dùng một lớp cổng kế tiếp với W = 0.5/n. Benchmark của bạn thấy nhìn trước 2 lớp giảm 2.5% SWAP, gợi ý cấu hình hiện tại chưa phải tốt nhất.</span></div></li><li><span class="st new">Đã có cách mới hơn</span><div><b>Bài báo:</b> hàm chi phí coi mọi qubit và mọi cạnh như nhau (chỉ đếm khoảng cách).<br><span class="now"><b>Nghiên cứu sau này:</b> Các nghiên cứu cùng năm 2019 đã tính tới <b>nhiễu từng qubit, từng cạnh</b>: Murali và cộng sự (ASPLOS 2019), Tannu &amp; Qureshi (ASPLOS 2019). Qiskit hiện xử lý chuyện này bằng một bước riêng sau routing (VF2PostLayout) thay vì đưa vào hàm chi phí của SABRE.</span></div></li></ul></div>
+
+
+  </div>
+  <div class="explain">
+    <h3>Công thức của bài báo và cấu hình Qiskit hiện tại</h3>
+    <div class="purpose"><b>Mục đích</b>Gộp cả ba mục tiêu (kéo cổng lại gần, nhìn trước, cho SWAP chạy song song) vào một công thức duy nhất, và cho biết tham số đã dùng.</div>
+    <div class="lbl">Giải thích</div>
+    <div class="tablewrap"><table>
+      <thead><tr><th></th><th>Bài báo</th><th>Qiskit (<code>sabre_layout.py:268</code>)</th></tr></thead>
+      <tbody>
+        <tr><td>Chuẩn hoá</td><td>chia cho |F| và |E|</td><td>không chia (<code>Constant</code>)</td></tr>
+        <tr><td>Tập nhìn trước</td><td>E = 20 cổng kế tiếp gần nhất</td><td>1 lớp cổng sau front</td></tr>
+        <tr><td>Trọng số W</td><td>0.5</td><td>0.5 / n</td></tr>
+        <tr><td>Decay</td><td>1 + δ, δ = 0.001, reset sau 5 bước hoặc sau khi chạy CNOT</td><td><code>(0.001, 5)</code>, reset sau 5 bước hoặc sau mỗi lần route được cổng</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note"><b>Nối với kết quả của bạn.</b> Biến thể <code>size_scaling</code> dùng cách chuẩn hoá như bài báo: +0.7% SWAP, chưa phân định. Biến thể <code>lookahead_2layers</code> nhìn xa hơn, gần với tinh thần "20 cổng kế tiếp" của bài báo: <b>−2.5% SWAP</b>. Có thể Qiskit hiện tại nhìn trước <i>ít hơn</i> bài báo gốc. Đây là một giả thuyết đáng kiểm tra, chưa phải kết luận.</p>
+  </div>
+</section>
+
+<!-- 12 -->
+<section class="row" id="p12">
+  <div class="paper vi">
+<div class="sec">V. Evaluation · Thiết lập thí nghiệm</div>
+<h3>Bộ mạch thử, phần cứng, đối thủ</h3>
+<ul>
+  <li><b>Bộ mạch thử (benchmarks)</b>: 26 mạch lấy từ RevLib (<span class="yr">2008</span>), QISKit (<span class="yr">3/2017</span>), Quipper (<span class="yr">2013</span>) và ScaffCC (<span class="yr">2014</span>), có từ 4 tới 20 qubit logic và từ 21 tới 34.881 cổng. Chia thành các nhóm: mạch nhỏ, mô hình Ising, QFT, và mạch lớn.</li>
+  <li><b>Mô hình phần cứng</b>: đồ thị kết nối của chip IBM Q20 Tokyo.</li>
+  <li><b>Đối thủ (baseline)</b>: BKA của Zulehner và cộng sự, viết bằng C++ và biên dịch với tối ưu -O3. SABRE viết bằng <b>Python thuần</b>, chạy một luồng, không dùng thư viện tăng tốc C/C++.</li>
+  <li><b>Máy chạy</b>: 2 CPU Intel Xeon E5-2680 (48 lõi logic), 378 GB RAM.</li>
+  <li><b>Cấu hình SABRE</b>: |E| = 20, W = 0.5, δ từ 0.001, 3 lượt duyệt, 5 ánh xạ ngẫu nhiên, báo cáo kết quả tốt nhất trong 5.</li>
+</ul>
+<div class="hist"><div class="histh">Mốc thời gian</div><ul><li><span class="st old">Lỗi thời</span><div><b>2018: SABRE viết bằng Python thuần, so với BKA viết bằng C++.</b><br><span class="now">Hiện nay (2026): SABRE trong Qiskit đã được viết lại bằng <b>Rust</b> (khoảng 2022–2023) và chạy song song nhiều luồng, nhanh hơn bản Python của bài báo rất nhiều. Các con số thời gian trong bài không còn đại diện.</span></div></li><li><span class="st old">Lỗi thời</span><div><b>2018: bộ mạch thử từ RevLib, Quipper, ScaffCC, tối đa 20 qubit.</b><br><span class="now">Hiện nay (2026): Hiện nay hay dùng QASMBench, MQT Bench, Benchpress (2024), với mạch hàng trăm qubit. Mạch 20 qubit được coi là nhỏ.</span></div></li></ul></div>
+<div class="upd"><div class="histh">Lý thuyết trong bài: còn đúng không?</div><ul><li><span class="st rev">Cần xem lại</span><div><b>Bài báo:</b> đánh giá bằng kết quả tốt nhất trong 5 lần chạy, không có khoảng tin cậy.<br><span class="now"><b>Nghiên cứu sau này:</b> Các bộ đo chuẩn mới (QASMBench 2023, MQT Bench 2023, Benchpress 2024 của IBM) dùng nhiều mạch hơn, lớn hơn. Cách đo kèm thống kê như benchmark của bạn (nhiều seed, khoảng tin cậy) chặt hơn cách đo trong bài.</span></div></li></ul></div>
+
+
+  </div>
+  <div class="explain">
+    <h3>Họ đo như thế nào</h3>
+    <div class="purpose"><b>Mục đích</b>Mô tả thí nghiệm đủ chi tiết để người khác lặp lại: bộ mạch, chip, đối thủ, máy, tham số.</div>
+    <div class="lbl">Giải thích</div>
+    <p>Mỗi benchmark được báo cáo bằng <b>một con số</b>, là lần tốt nhất trong 5 lần chạy. Không có khoảng tin cậy và không chạy nhiều seed. Đây là cách làm phổ biến năm 2019.</p>
+    <p class="crit"><b>So với benchmark của bạn.</b> Bài 1 đã cho thấy 1 seed có thể dẫn tới kết luận sai. "Tốt nhất trong 5" cũng chỉ là một mẫu ngẫu nhiên. Benchmark của bạn chặt hơn: 20 seed, khoảng tin cậy, kiểm tra A/A. Ngoài ra, bài báo so Python với C++, nên con số tốc độ chỉ có tính minh hoạ.</p>
+  </div>
+</section>
+
+<!-- 13 -->
+<section class="row" id="p13">
+  <div class="paper vi">
+<div class="sec">V.A Number of Gates Reduction · Giảm số cổng · Bảng II (một số dòng)</div>
+<h3>Số cổng phải thêm: BKA so với SABRE</h3>
+<p>Chỉ số so sánh là <b>số cổng thêm vào (additional gates)</b> do chèn SWAP. Một số dòng tiêu biểu của Bảng II:</p>
+<div class="tablewrap"><table>
+  <thead><tr><th>Mạch</th><th class="n">BKA thêm</th><th class="n">SABRE thêm</th><th class="n">Giảm</th></tr></thead>
+  <tbody>
+    <tr><td>4mod5-v1_22 (nhỏ)</td><td class="n">15</td><td class="n">0</td><td class="n">100%</td></tr>
+    <tr><td>alu-v0_27 (nhỏ)</td><td class="n">33</td><td class="n">3</td><td class="n">91%</td></tr>
+    <tr><td>ising_model_13</td><td class="n">60</td><td class="n">0</td><td class="n">100%</td></tr>
+    <tr><td>qft_10</td><td class="n">66</td><td class="n">54</td><td class="n">18%</td></tr>
+    <tr><td>qft_16</td><td class="n">267</td><td class="n">186</td><td class="n">30%</td></tr>
+    <tr><td>sym6_145 (lớn)</td><td class="n">—</td><td class="n">—</td><td class="n">30%</td></tr>
+    <tr><td>z4_268 (lớn)</td><td class="n">—</td><td class="n">—</td><td class="n">1%</td></tr>
+    <tr><td>9symml_195 (lớn)</td><td class="n">—</td><td class="n">—</td><td class="n">1%</td></tr>
+  </tbody>
+</table></div>
+<ul>
+  <li><b>Mạch nhỏ và mạch Ising</b>: SABRE thường tìm được ánh xạ ban đầu khớp hẳn với chip, nên không cần hoặc gần như không cần SWAP.</li>
+  <li><b>Mạch QFT</b>: mọi cặp qubit đều tương tác, nên không tránh được SWAP; SABRE vẫn ít hơn BKA.</li>
+  <li><b>Mạch lớn</b>: SABRE ít hơn khoảng <b>10%</b> trung bình, có mạch chỉ hơn 1%.</li>
+</ul>
+<p>Tác giả cũng nói thẳng: chỉ với <b>lượt duyệt đầu tiên (first traversal)</b>, SABRE có thể chưa bằng hoặc chưa tốt hơn BKA. Lợi thế đến từ các lượt duyệt ngược sau đó.</p>
+<div class="hist"><div class="histh">Mốc thời gian</div><ul><li><span class="st part">Đã thay đổi</span><div><b>2018: kết quả so với BKA trên chip Q20.</b><br><span class="now">Hiện nay (2026): Kết quả đúng cho bối cảnh đó, nhưng không so trực tiếp được với chip heavy-hex hiện nay (thưa hơn, cần nhiều SWAP hơn).</span></div></li></ul></div>
+
+  </div>
+  <div class="explain">
+    <h3>Đọc bảng kết quả</h3>
+    <div class="purpose"><b>Mục đích</b>Đưa bằng chứng cho tuyên bố "ít cổng hơn đối thủ".</div>
+    <div class="lbl">Giải thích</div>
+    <ul>
+      <li><b>Mạch nhỏ và Ising:</b> gần như không cần SWAP, vì SABRE tìm được layout khớp hoàn hảo với chip. Công lao thuộc về <b>layout ban đầu</b>, không phải routing.</li>
+      <li><b>Mạch lớn:</b> chỉ giảm khoảng 10%, có mạch chỉ 1%.</li>
+      <li><b>Lượt đầu tiên</b> (chỉ có lookahead) thường <b>tệ hơn BKA</b>. Duyệt ngược mới là thứ tạo ra lợi thế.</li>
+    </ul>
+    <p class="crit"><b>Thiếu ablation.</b> Bước nhảy từ "lượt đầu" lên "kết quả cuối" gộp <b>hai</b> thay đổi cùng lúc: duyệt ngược và chọn tốt nhất trong 5 lần. Vì vậy không biết mỗi thay đổi đóng góp bao nhiêu. Bài báo cũng không có kết quả của riêng <i>H</i><sub>basic</sub>. Đây là kiểu câu hỏi <code>bench_variants.py</code> trả lời được: bật/tắt từng thành phần trong khi giữ nguyên mọi thứ khác.</p>
+  </div>
+</section>
+
+<!-- 14 -->
+<section class="row minor" id="p14">
+  <div class="paper vi">
+<div class="sec">V.B Runtime Speedup and Scalability · Tốc độ và khả năng mở rộng</div>
+<h3>Thời gian chạy và bộ nhớ</h3>
+<ul>
+  <li>Mạch <b>qft_16</b>: BKA mất 474,81 giây và hơn 40 GB bộ nhớ; SABRE mất 0,084 giây và khoảng 200 MB.</li>
+  <li>BKA <b>hết bộ nhớ (out of memory)</b> với ising_model_16 và qft_20, nên không cho được kết quả; SABRE vẫn chạy xong.</li>
+  <li>Trường hợp xấu nhất của SABRE (mạch misex1_241): chậm hơn BKA khoảng 3 lần. Lưu ý SABRE là Python, BKA là C++.</li>
+</ul>
+<p>Tác giả kết luận SABRE <b>mở rộng tốt hơn nhiều (much more scalable)</b> so với BKA.</p>
+<div class="hist"><div class="histh">Mốc thời gian</div><ul><li><span class="st part">Đã thay đổi</span><div><b>2018: BKA hết bộ nhớ với mạch 16–20 qubit.</b><br><span class="now">Hiện nay (2026): Kết luận “SABRE mở rộng tốt hơn” vẫn đúng; Qiskit dùng SABRE cho chip hơn 100 qubit.</span></div></li></ul></div>
+
+  </div>
+  <div class="explain">
+    <h3>Mở rộng được là lợi thế lớn nhất <span class="tag">phụ</span></h3>
+    <div class="purpose"><b>Mục đích</b>Đưa bằng chứng cho tuyên bố "nhanh và mở rộng được".</div>
+    <div class="lbl">Giải thích</div>
+    <p>Cách tìm kiếm toàn bộ thì nổ bộ nhớ, còn SABRE thì không. Đây là lý do SABRE trở thành mặc định trong Qiskit.</p>
+  </div>
+</section>
+
+<!-- 15 -->
+<section class="row minor" id="p15">
+  <div class="paper vi">
+<div class="sec">V.C Trade-off between Number of Gates and Depth · Hình 8</div>
+<h3>Điều chỉnh δ</h3>
+<p>Tác giả thay đổi hệ số decay δ trên 9 mạch, và vẽ depth (đã chuẩn hóa) theo số cổng (đã chuẩn hóa) ở Hình 8.</p>
+<ul>
+  <li>Thay đổi δ làm depth của mạch đầu ra thay đổi khoảng <b>8%</b>, đổi lại số cổng cũng thay đổi theo.</li>
+  <li>Đẩy δ quá lớn thì có thể làm <b>cả hai</b> chỉ số cùng xấu đi.</li>
+</ul>
+<p>Như vậy decay đúng là một "núm vặn" để chọn giữa ít cổng và depth thấp, như đã hứa ở IV.C.3.</p>
+  </div>
+  <div class="explain">
+    <h3>Decay là núm vặn giữa depth và số cổng <span class="tag">phụ</span></h3>
+    <div class="purpose"><b>Mục đích</b>Đưa bằng chứng cho tuyên bố "điều chỉnh được giữa depth và số cổng".</div>
+    <div class="lbl">Giải thích</div>
+    <p>Kết quả này cùng chiều với việc bỏ decay làm depth tăng khoảng 5% trong benchmark của bạn. Bài báo không ghi các giá trị δ đã thử.</p>
+  </div>
+</section>
+
+<!-- 16 -->
+<section class="row" id="p16">
+  <div class="paper vi">
+<div class="sec">VI. Limitation and Future Work · Giới hạn và hướng phát triển</div>
+<h3>Những gì còn bỏ ngỏ</h3>
+<h4>Bộ mạch thử</h4>
+<p>26 mạch đều lấy từ các nghiên cứu trước. Tác giả thừa nhận chúng có thể <b>không đại diện đầy đủ</b> cho các ứng dụng mà máy NISQ sẽ thực sự chạy.</p>
+<h4>Kiến trúc chip khác</h4>
+<p>Bài báo chỉ xét mô hình chip 20 qubit của IBM: cổng hai qubit gốc là CNOT và kết nối đối xứng. Các hãng khác dùng cổng hai qubit gốc khác, ví dụ Rigetti dùng <b>CPhase</b> hoặc <b>iSWAP</b>, nên cần cách biến đổi khác.</p>
+<h4>Mô hình phần cứng chính xác hơn</h4>
+<p>Mô hình trong bài coi mọi cổng và mọi qubit như nhau. Chip thật thì <b>tỉ lệ lỗi khác nhau theo từng cổng, từng qubit</b>, và có <b>nhiễu xuyên kênh (crosstalk)</b> giữa các qubit gần nhau. Một mô hình tốt hơn nên đưa những yếu tố này vào.</p>
+<div class="hist"><div class="histh">Mốc thời gian</div><ul><li><span class="st part">Đã thay đổi</span><div><b>2018: hướng tương lai: mô hình phần cứng chính xác hơn, tính đến lỗi từng qubit.</b><br><span class="now">Hiện nay (2026): Đã có người làm: ánh xạ theo nhiễu (Murali và cộng sự, 2019); Qiskit có VF2PostLayout (khoảng 2022) để chọn vùng qubit ít lỗi sau khi route.</span></div></li><li><span class="st old">Lỗi thời</span><div><b>2018: Rigetti dùng CPhase hoặc iSWAP.</b><br><span class="now">Hiện nay (2026): Bộ cổng của các hãng đã thay đổi nhiều lần; ý chính “mỗi hãng có cổng gốc khác nhau” vẫn đúng.</span></div></li></ul></div>
+<div class="upd"><div class="histh">Lý thuyết trong bài: còn đúng không?</div><ul><li><span class="st new">Đã có cách mới hơn</span><div><b>Bài báo:</b> hướng tương lai: mô hình phần cứng chính xác hơn, chip khác loại.<br><span class="now"><b>Nghiên cứu sau này:</b> Đã được làm: ánh xạ theo nhiễu (Murali 2019), routing có tính tối ưu hóa sau (NASSC 2022), routing bằng học tăng cường (Kremer và cộng sự, IBM, 2024), và LightSABRE (2024) làm SABRE nhanh hơn, ổn định hơn.</span></div></li></ul></div>
+
+
+  </div>
+  <div class="explain">
+    <h3>Mỗi giới hạn đã thành một hướng nghiên cứu</h3>
+    <div class="purpose"><b>Mục đích</b>Tự nêu giới hạn trước khi người phản biện chỉ ra, và mở đường cho các nghiên cứu tiếp theo.</div>
+    <div class="lbl">Giải thích</div>
+    <ul>
+      <li>Tính tới nhiễu của từng qubit: Murali et al. 2019.</li>
+      <li>Tính tới các bước tối ưu sau routing: NASSC 2022.</li>
+      <li>Làm nhẹ, nhanh hơn và thoát khi kẹt: LightSABRE 2024.</li>
+    </ul>
+    <p class="crit"><b>Áp dụng cho bạn.</b> Giới hạn "bộ đề có thể không đại diện" cũng đúng với bộ 15 case của bạn. Nên ghi rõ giới hạn này trong báo cáo, và thử thêm QASMBench, MQT Bench.</p>
+  </div>
+</section>
+
+<!-- 17 -->
+<section class="row minor" id="p17">
+  <div class="paper vi">
+<div class="sec">VII. Related Work · Các công trình liên quan</div>
+<h3>SABRE khác các công trình trước ở đâu</h3>
+<h4>Cấp phát thanh ghi và lập lịch lệnh</h4>
+<p>Trong trình biên dịch cổ điển có hai bài toán trông giống: <b>cấp phát thanh ghi (register allocation)</b> và <b>lập lịch lệnh (instruction scheduling)</b>. Nhưng ràng buộc ở đây khác hẳn: thứ giới hạn là kết nối giữa các qubit vật lý, không phải số thanh ghi hay phụ thuộc dữ liệu. Vì vậy các phương pháp cổ điển không dùng lại trực tiếp được.</p>
+<h4>Các công trình dùng solver và mô hình lưới</h4>
+<p>Ràng buộc "chỉ tương tác với láng giềng gần nhất" đã được nghiên cứu trên các chip giả định dạng lưới 1D/2D. Một nhóm đưa bài toán về dạng cho <b>bộ giải tổng quát (solver)</b>: chậm và không tận dụng cấu trúc riêng của bài toán. Một nhóm khác dùng tìm kiếm heuristic trên lưới. Các công trình cho máy lớn có sửa lỗi thì nằm ngoài phạm vi NISQ.</p>
+<h4>Bộ ánh xạ của QISKit (IBM) <span class="yr">2017</span></h4>
+<p>Chia mạch thành các lớp gồm các cổng không chung qubit, rồi với mỗi lớp tìm ngẫu nhiên, có heuristic dẫn hướng, một ánh xạ thỏa mãn mọi cổng trong lớp.</p>
+<h4>Siraichi và cộng sự <span class="yr">2/2018</span></h4>
+<p>Một thuật toán <b>quy hoạch động (dynamic programming)</b> chính xác cho chip IBM QX2/QX3 (<span class="yr">2017</span>), nhưng chỉ chạy được tới khoảng 8 qubit. Kèm một heuristic tham lam: đặt qubit theo số cạnh, rồi dời qubit từng cổng một. Nhanh nhưng đơn giản quá mức.</p>
+<h4>Zulehner và cộng sự (BKA) <span class="yr">12/2017</span></h4>
+<p>Tìm kiếm <b>A*</b> theo từng lớp, xét mọi tổ hợp các SWAP có thể chạy đồng thời. Nhanh hơn bộ ánh xạ của IBM nhưng vẫn tăng theo hàm mũ, và ánh xạ ban đầu chỉ dựa vào vài cổng đầu tiên.</p>
+<div class="hist"><div class="histh">Mốc thời gian</div><ul><li><span class="st old">Lỗi thời</span><div><b>2018: bộ ánh xạ mặc định của QISKit chia mạch theo lớp và tìm ngẫu nhiên (StochasticSwap).</b><br><span class="now">Hiện nay (2026): Qiskit đã thay bằng SABRE làm mặc định (khoảng 2020–2022); StochasticSwap đã bị loại bỏ trong Qiskit 2.0 (2025).</span></div></li></ul></div>
+<div class="upd"><div class="histh">Lý thuyết trong bài: còn đúng không?</div><ul><li><span class="st new">Đã có cách mới hơn</span><div><b>Bài báo:</b> BKA (Zulehner) là thuật toán tốt nhất để so sánh.<br><span class="now"><b>Nghiên cứu sau này:</b> Sau 2019, đối thủ thường được so là router của tket (Cowtan và cộng sự, 2019), các solver tối ưu (OLSQ, SATMAP), và chính SABRE. SABRE đã trở thành mốc so sánh (baseline) mà bài mới phải vượt.</span></div></li></ul></div>
+
+
+  </div>
+  <div class="explain">
+    <h3>Vị trí của SABRE <span class="tag">phụ</span></h3>
+    <div class="purpose"><b>Mục đích</b>Đặt bài báo vào bức tranh chung và chỉ rõ điểm mới so với từng nhóm công trình trước.</div>
+    <div class="lbl">Giải thích</div>
+    <p>So với các cách trước: SABRE chỉ xét SWAP quanh front layer thay vì mọi tổ hợp, có nhìn trước, có duyệt ngược để chọn layout ban đầu, và có decay để điều chỉnh. Bộ mapper của IBM nhắc ở đây là thế hệ trước, đã được SABRE thay thế trong Qiskit.</p>
+  </div>
+</section>
+
+<!-- 18 -->
+<section class="row minor" id="p18">
+  <div class="paper vi">
+<div class="sec">VIII. Conclusion · Kết luận</div>
+<h3>Lời kết của tác giả</h3>
+<p><b>¶1</b> Kỷ nguyên NISQ đang tới gần (nhìn từ <span class="yr">2018</span>). Kết nối giữa các qubit bị giới hạn tạo ra khoảng cách giữa chương trình và phần cứng. Ánh xạ ban đầu và cách ánh xạ thay đổi trong lúc chạy cần được thiết kế cẩn thận để chi phí thêm vào là nhỏ.</p>
+<p><b>¶2</b> SABRE, một thuật toán heuristic dựa trên SWAP và duyệt hai chiều, có bốn ưu điểm: <b>linh hoạt</b> (flexibility), <b>mở rộng được</b> (scalability), <b>điều chỉnh được</b> (controllability), và cho <b>ánh xạ ban đầu tốt</b>. Thí nghiệm cho thấy SABRE sinh được mạch chạy được trên chip theo các mục tiêu khác nhau, với chi phí thêm vào bằng hoặc ít hơn BKA và thời gian chạy ngắn hơn nhiều.</p>
+<p><b>¶3</b> SABRE dùng được cho chip có kết nối CNOT đối xứng bất kỳ. Tuy vậy, mô hình phần cứng còn đơn giản, cổng một qubit bị bỏ qua, và thuật toán chỉ <b>chèn thêm cổng</b> chứ không viết lại mạch. Hướng tiếp theo là dùng mô hình phần cứng chính xác hơn.</p>
+<div class="hist"><div class="histh">Mốc thời gian</div><ul><li><span class="st ok">Vẫn đúng</span><div><b>2019: SABRE linh hoạt, mở rộng được, điều chỉnh được.</b><br><span class="now">Hiện nay (2026): Kết luận vẫn đứng vững: sau hơn 7 năm, SABRE (bản LightSABRE, 2024) vẫn là thuật toán layout và routing mặc định của Qiskit.</span></div></li></ul></div>
+
+  </div>
+  <div class="explain">
+    <h3>Kết luận <span class="tag">phụ</span></h3>
+    <div class="purpose"><b>Mục đích</b>Nhắc lại đóng góp chính cho người chỉ đọc phần đầu và phần cuối bài.</div>
+    <div class="lbl">Giải thích</div>
+    <p>Kết luận nhắc lại 4 ưu điểm và tự nêu giới hạn. Cấu trúc này đáng học: một báo cáo đáng tin luôn nói rõ những gì mình <i>chưa</i> làm.</p>
+  </div>
+</section>
+
+<section aria-labelledby="fig-h">
+  <h2 id="fig-h">Danh sách hình và bảng</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Hình / bảng</th><th>Nội dung (tóm lược chú thích)</th><th>Mục</th></tr></thead>
+    <tbody>
+      <tr><td>Fig. 1</td><td>Cổng Toffoli và cách phân rã thành cổng 1 và 2 qubit</td><td>II.A</td></tr>
+      <tr><td>Fig. 2</td><td>Đồ thị nối của IBM Q20 Tokyo, kèm thời gian sống và tỉ lệ lỗi (thay đổi theo thời gian)</td><td>II.B</td></tr>
+      <tr><td>Fig. 3</td><td>SWAP = 3 CNOT; chip 4 qubit; mạch 6 CNOT; mạch sau khi chèn 1 SWAP</td><td>III.A</td></tr>
+      <tr><td>Fig. 4</td><td>Dựng DAG phụ thuộc và khởi tạo front layer</td><td>IV.A</td></tr>
+      <tr><td>Fig. 5</td><td>Cập nhật layout ban đầu bằng duyệt ngược</td><td>IV.C.2</td></tr>
+      <tr><td>Fig. 6</td><td>Ví dụ tìm SWAP trên chip 9 qubit</td><td>IV.C.1</td></tr>
+      <tr><td>Fig. 7</td><td>Hai mạch: ưu tiên depth và ưu tiên số cổng</td><td>IV.C.3</td></tr>
+      <tr><td>Fig. 8</td><td>Depth chuẩn hoá theo số cổng chuẩn hoá trên 9 benchmark, khi đổi δ</td><td>V.C</td></tr>
+      <tr><td>Table I</td><td>Bảng ký hiệu</td><td>IV</td></tr>
+      <tr><td>Table II</td><td>Số cổng thêm và thời gian chạy so với BKA trên 26 benchmark</td><td>V.A</td></tr>
+      <tr><td>Algorithm 1</td><td>Vòng lặp tìm SWAP</td><td>IV.B</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small">Hình trong bài báo là ảnh; trang này chỉ tóm lược chú thích và đoạn văn mô tả hình. Xem ảnh gốc trong bản PDF.</p>
+</section>
+
+<section aria-labelledby="upd-h">
+  <h2 id="upd-h">Lý thuyết trong bài đã được cập nhật thế nào</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Điều bài báo nói (2018)</th><th>Tình trạng</th><th>Nghiên cứu mới hơn</th></tr></thead>
+    <tbody>
+      <tr><td>Bài toán NP-complete</td><td><span class="st ok">Còn đúng</span></td><td>Không thay đổi.</td></tr>
+      <tr><td>Solver chỉ dùng cho mạch rất nhỏ</td><td><span class="st rev">Cần xem lại</span></td><td>OLSQ 2020, SATMAP 2022 giải được mạch cỡ vừa.</td></tr>
+      <tr><td>SABRE cho kết quả tốt</td><td><span class="st rev">Cần xem lại</span></td><td>QUEKO 2021: heuristic (kể cả SABRE) còn cách xa tối ưu, có khi nhiều lần.</td></tr>
+      <tr><td>Mỗi SWAP = 3 CNOT, chỉ chèn SWAP</td><td><span class="st new">Đã có cách mới hơn</span></td><td>Gộp SWAP với cổng kề bên (NASSC 2022), dùng giao hoán và bridge (Itoko 2020).</td></tr>
+      <tr><td>Nhìn trước |E| = 20 cổng cố định</td><td><span class="st new">Đã có cách mới hơn</span></td><td>Nhìn trước động (Zhu 2020); Qiskit dùng 1 lớp, W = 0.5/n.</td></tr>
+      <tr><td>Mọi qubit như nhau</td><td><span class="st new">Đã có cách mới hơn</span></td><td>Ánh xạ theo nhiễu (Murali 2019, Tannu &amp; Qureshi 2019); VF2PostLayout trong Qiskit.</td></tr>
+      <tr><td>Không xử lý hòa điểm, kẹt</td><td><span class="st new">Đã có cách mới hơn</span></td><td>LightSABRE 2024: chọn ngẫu nhiên khi hòa, van xả khi kẹt.</td></tr>
+      <tr><td>Duyệt ngược, decay</td><td><span class="st ok">Còn đúng</span></td><td>Vẫn dùng trong Qiskit; chưa ai đo riêng đóng góp trong bài gốc.</td></tr>
+      <tr><td>Chip nào cũng cần SWAP</td><td><span class="st rev">Cần xem lại</span></td><td>Đúng với chip siêu dẫn; bẫy ion nối mọi cặp, nguyên tử trung hòa dời được qubit.</td></tr>
+      <tr><td>Phương pháp học máy chưa có</td><td><span class="st new">Đã có cách mới hơn</span></td><td>Routing bằng học tăng cường của IBM (Kremer và cộng sự, 2024).</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small">Tên bài và năm ghi theo hiểu biết của người viết trang, nên tra lại trước khi trích dẫn.</p>
+</section>
+
+<section aria-labelledby="gaps-h">
+  <h2 id="gaps-h">Những điều bài báo không nói</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Bài báo bỏ ngỏ</th><th>Qiskit / LightSABRE chọn</th><th>Ảnh hưởng tới benchmark</th></tr></thead>
+    <tbody>
+      <tr><td>Chọn SWAP nào khi hòa điểm</td><td>Bốc ngẫu nhiên (<code>route.rs:962</code>)</td><td>Nguồn ngẫu nhiên giữa các <code>swap_trials</code></td></tr>
+      <tr><td>Khi kẹt thì làm gì</td><td><code>attempt_limit</code> + lối thoát đường ngắn nhất</td><td>Không lặp vô hạn trên chip lớn</td></tr>
+      <tr><td>Lượt duyệt nào sinh ra output</td><td>Một lượt route riêng sau phần tinh chỉnh</td><td>Kết quả cuối không phải lượt "xuôi" thứ 3</td></tr>
+      <tr><td>Thứ tự và seed của các lần thử</td><td>Seed theo vị trí; layout heuristic xếp sau</td><td>Tăng trial không bảo đảm giảm SWAP với từng seed (Bài 1)</td></tr>
+      <tr><td>Đóng góp riêng của từng thành phần</td><td>Không có ablation</td><td>Dùng <code>bench_variants.py</code> để bật/tắt từng phần</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section aria-labelledby="next-h">
+  <h2 id="next-h">Gợi ý cho nghiên cứu của bạn</h2>
+  <ul>
+    <li><b>Ablation mà bài báo còn thiếu:</b> tắt lookahead, tắt decay, tắt duyệt ngược (<code>max_iterations=0</code>), mỗi lần chỉ tắt một phần, có khoảng tin cậy. Hai phần đầu đã có trong <code>results/variants_full</code>.</li>
+    <li><b>Kiểm tra giả thuyết "nhìn trước xa hơn":</b> thử lookahead 2, 3, 4 lớp, hoặc lookahead theo số cổng (như E = 20 của bài báo) thay vì theo lớp. Đọc Zhu et al. 2020 và QM-DLA 2024 trước để biết đã có ai làm.</li>
+    <li><b>Đo cả depth kèm khoảng tin cậy</b>, vì chính bài báo coi depth là mục tiêu ngang hàng với số cổng.</li>
+  </ul>
+</section>
+
+<section aria-labelledby="ref-h">
+  <h2 id="ref-h">Nguồn</h2>
+  <ol class="refs">
+    <li>Gushu Li, Yufei Ding, Yuan Xie. <i>Tackling the Qubit Mapping Problem for NISQ-Era Quantum Devices.</i> ASPLOS 2019. <a href="https://arxiv.org/abs/1809.02573">arXiv:1809.02573</a> · bản HTML: <a href="https://ar5iv.labs.arxiv.org/html/1809.02573">ar5iv</a>. Các câu trích và số liệu bên trái lấy từ bản này.</li>
+    <li>Henry Zou, Matthew Treinish, Kevin Hartman, Alexander Ivrii, Jake Lishman. <i>LightSABRE: A Lightweight and Enhanced SABRE Algorithm.</i> 2024. <a href="https://arxiv.org/abs/2409.08368">arXiv:2409.08368</a></li>
+    <li>Alwin Zulehner, Alexandru Paler, Robert Wille. <i>An Efficient Methodology for Mapping Quantum Circuits to the IBM QX Architectures.</i> IEEE TCAD 2019. <a href="https://arxiv.org/abs/1712.04722">arXiv:1712.04722</a>. Đây là BKA, đối thủ được so sánh trong bài báo.</li>
+    <li>Trang <a href="https://claude.ai/artifact/YZ5edRwwVx21MU5FJunB2g">SabreLayout từng dòng</a>: code Qiskit tương ứng với từng ý của bài báo.</li>
+    <li>Bochen Tan, Jason Cong. <i>Optimal Layout Synthesis for Quantum Computing</i> (OLSQ). ICCAD 2020.</li>
+    <li>Bochen Tan, Jason Cong. <i>Optimality Study of Existing Quantum Computing Layout Synthesis Tools</i> (QUEKO). IEEE Transactions on Computers 2021. <a href="https://arxiv.org/abs/2002.09783">arXiv:2002.09783</a></li>
+    <li>Abtin Molavi và cộng sự. <i>Qubit Mapping and Routing via MaxSAT</i> (SATMAP). MICRO 2022.</li>
+    <li>Prakash Murali và cộng sự. <i>Noise-Adaptive Compiler Mappings for Noisy Intermediate-Scale Quantum Computers.</i> ASPLOS 2019.</li>
+    <li>Swamit Tannu, Moinuddin Qureshi. <i>Not All Qubits Are Created Equal.</i> ASPLOS 2019.</li>
+    <li>Pengcheng Zhu, Zhijin Guan, Xueyun Cheng. <i>A Dynamic Look-Ahead Heuristic for the Qubit Mapping Problem of NISQ Computers.</i> IEEE TCAD 2020.</li>
+    <li>Toshinari Itoko và cộng sự. <i>Optimization of Quantum Circuit Mapping using Gate Transformation and Commutation.</i> Integration 2020.</li>
+    <li>Ji Liu, Luciano Bello, Huiyang Zhou. <i>Not All SWAPs Have the Same Cost: A Case for Optimization-Aware Qubit Routing</i> (NASSC). HPCA 2022.</li>
+    <li>Alexander Cowtan và cộng sự. <i>On the Qubit Routing Problem.</i> TQC 2019.</li>
+    <li>David Kremer và cộng sự. <i>Practical and Efficient Quantum Circuit Synthesis and Transpiling with Reinforcement Learning.</i> 2024. <a href="https://arxiv.org/abs/2405.13196">arXiv:2405.13196</a></li>
+    <li>Dolev Bluvstein và cộng sự. <i>A Quantum Processor Based on Coherent Transport of Entangled Atom Arrays.</i> Nature 2022.</li>
+  </ol>
+</section>
+</div>
+
+</body></html>
